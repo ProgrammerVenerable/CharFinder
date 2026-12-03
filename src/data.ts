@@ -1,0 +1,124 @@
+export type Role = "main" | "supporting" | "antagonist" | "minor" | "love interest";
+
+export type Series = {
+    id: string;
+    title: string;
+    coverImageUrl: string;
+    alternativeTitles: string[];
+}
+
+export type Relationship = { characterId: string; type: string };
+
+export type Character = {
+    id: string;
+    seriesId: string;
+    name: string;
+    aliases?: string[];
+    imageUrl: string;
+    role: Role;
+    summary: string;
+    firstAppearanceChapter: number;
+    organisation?: string[];
+    race?: string;
+    relationships?: Relationship[];
+}
+
+const series1: Series = {
+    id: "1",
+    title: "Pick Up a Grimoire, Become a Mage",
+    coverImageUrl: "example.com",
+    alternativeTitles: ["A Grimoire Changed My Fate", "Madoseoreul Jupda Mabeopsaga Doeda", "마도서를 줍다 마법사가 되다"],
+}
+
+const char1: Character = {
+    id: "1",
+    seriesId: series1.id,
+    name: "Kim Yohan",
+    imageUrl: "example.com",
+    role: "main",
+    summary: "Main Protaganist, broke college student",
+    firstAppearanceChapter: 1,
+    relationships: [{characterId: "2", type: "familiar"}]
+}
+
+const char2: Character = {
+    id: "2",
+    seriesId: series1.id,
+    name: "Grizzly",
+    imageUrl: "example.com",
+    role: "main",
+    aliases: ["Invisible vampire"],
+    summary: "The creature that comes out of the Mysteries Of Insects Grimoire. Loves meat and milk",
+    firstAppearanceChapter: 1,
+    relationships: [ { characterId: char1.id, type: "master" }]
+}
+
+const char3: Character = {
+    id: "3",
+    seriesId: series1.id,
+    name: "Shin Sion",
+    imageUrl: "example.com",
+    role: "main",
+    summary: "Secret agent investigating paranormal incidents within the country, carries a sword",
+    firstAppearanceChapter: 3,
+}
+
+const series2: Series = {
+    id: "2",
+    title: "The Tale of Cultivation and Demon Extermination",
+    coverImageUrl: "example.com",
+    alternativeTitles: ["Cultivation and Exorcism Story",  "Chronicles of the Demon Slayer"]
+}
+
+const char4: Character = {
+    id: "4",
+    seriesId: series2.id,
+    name: "Mongryeon",
+    imageUrl: "example.com",
+    role: "main",
+    aliases: ["Head of the Gwisu Temple"], //TODO
+    summary: "Leader of the ",
+    firstAppearanceChapter: 1,
+    organisation: ["Gwisu Temple"],
+    relationships: [ { characterId: "5", type: "disciple" }]
+}
+
+const char5: Character = {
+    id: "5",
+    seriesId: series2.id,
+    name: "Yise",
+    imageUrl: "example.com",
+    role: "main",
+    aliases: [""],
+    summary: "Main protaginist, deeply hates demons and could rival luffy in eating",
+    race: "Dokkaebis",
+    firstAppearanceChapter: 1,
+    organisation: ["Gwisu Temple"],
+    relationships: [ { characterId: char4.id, type: "master" }]
+}
+
+const char6: Character = {
+    id: "6",
+    seriesId: series2.id,
+    name: "Gong-Ah",
+    imageUrl: "example.com",
+    role: "supporting",
+    aliases: [""],
+    summary: "Resident of Gwisu temple and one of the first friends of Yise",
+    race: "Dokkaebis",
+    firstAppearanceChapter: 1,
+    organisation: ["Gwisu Temple"]
+}
+
+export const SERIES = [
+    series1,
+    series2
+];
+
+export const ChARACTERS = [
+    char1,
+    char2,
+    char3,
+    char5,
+    char6
+]
