@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { SERIES } from "./data.js";
-import type { Series } from "./data.js";
+import { CHARACTERS, findSeriesName, SERIES } from "./data.js";
+import type { Character, Series } from "./data.js";
 
 type SearchBarProps = {
     value: string;
@@ -33,9 +33,6 @@ function SearchCard ({ value, onSearchChange }: SearchBarProps) {
             <div className="card-body">
                 <h2 className="card-title">Search series or character</h2>
                 <SearchBar value={ value } onSearchChange={ onSearchChange } />
-                <div className="card-actions justify-end">
-                <button className="btn btn-primary w-full">Filter</button>
-                </div>
             </div>
         </div>
     )
@@ -58,7 +55,7 @@ function SeriesCard ({ s }: { s: Series }) {
 
 function SeriesList ({ series, searchText }: { series: Series[], searchText: string }) {
     const text = searchText.toLowerCase().trim();
-    const matches = searchText ? series.filter((s) => 
+    const matches = text ? series.filter((s) => 
         s.title.toLowerCase().includes(text) || 
         s.alternativeTitles.some((t) => t.toLowerCase().includes(text))
         ) 
@@ -86,12 +83,68 @@ function SeriesPage({ series }: { series: Series[]}) {
     )
 }
 
+function CharacterCard({ c, seriesName }: { c: Character, seriesName: string }) {
+    return (
+        <div className="card bg-base-100 shadow-sm">
+            <figure>
+                <img
+                src= { c.imageUrl }
+                alt= { c.name } />
+            </figure>
+            <div className="card-body">
+                <h2 className="card-title">{ c.name }</h2>
+                <p>{ seriesName }</p>
+            </div>
+        </div>
+    )
+}
+
+function CharacterList({ characters, searchText }: { characters: Character[], searchText: string }) {
+    const text = searchText.toLowerCase().trim();
+    const matches = searchText ? characters.filter((c) => 
+        c.name.toLowerCase().includes(text) || c.aliases?.some((n) => n.toLowerCase().includes(text))
+    ) : characters;
+    const allCharacters = matches.map((c) => {
+        const seriesName = findSeriesName(SERIES, c.seriesId);
+        return (
+            <CharacterCard c={ c } seriesName= { seriesName } key={ c.id }/>
+        )
+    });
+
+    return (
+        <div className=" gap-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 mt-6">
+            { allCharacters }
+        </div>
+    )    
+}
+
+function CharacterPage({ characters }: { characters: Character[]}) {
+    const [ searchText, setSearchText ] = useState("");
+    return (
+        <>
+            <SearchCard value={ searchText } onSearchChange={ setSearchText } />
+            <CharacterList characters={ characters } searchText=  { searchText } />
+        </>
+    )
+}
+
+function HomePage({ series, characters }: { series: Series[], characters: Character[] }) {
+    const [ searchText, setSearchText ] = useState("");
+    return (
+        <>
+            <SearchCard value={ searchText } onSearchChange={ setSearchText } />
+            <SeriesList series={ series } searchText={ searchText } />
+            <CharacterList characters={ characters } searchText=  { searchText } />
+        </>
+    )
+}
+
 
 
 export default function App() {
     return (
         <div className="p-8">
-            <SeriesPage series={ SERIES } />
+            <HomePage series={ SERIES } characters={ CHARACTERS } />
         </div>
     )
 }

@@ -108,6 +108,15 @@ const char6: Character = {
     organisation: ["Gwisu Temple"]
 }
 
+export function findSeriesName(series: Series[], id: string) {
+    const matchedSeries = series.find((s) => s.id === id);
+    if (!matchedSeries) {
+        throw new Error("Include the missing series");
+    }
+    return matchedSeries.title;
+    
+}
+
 export const SERIES = [
     series1,
     series2
