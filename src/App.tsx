@@ -60,17 +60,24 @@ function SeriesList ({ series, searchText }: { series: Series[], searchText: str
         s.alternativeTitles.some((t) => t.toLowerCase().includes(text))
         ) 
         : series;
-    const allSeries = matches.map((s) => {
-        return (
-            <SeriesCard s={ s } key={ s.id }/>
-        )
-    });
 
     return (
-        <div className=" gap-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 mt-6">
-            { allSeries }
+    <section>
+      <h2 className="text-lg font-semibold">Series</h2>
+
+      {matches.length > 0 ? (
+        <div className="gap-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 mt-6">
+          { matches.map((s) => (
+            <SeriesCard s={s} key={s.id} />
+          )) }
         </div>
-    )
+      ) : (
+        <p className="mt-3 mb-3 text-gray-500">
+          No series matched &ldquo;{searchText}&rdquo;.
+        </p>
+      )}
+    </section>
+  );
 }
 
 function SeriesPage({ series }: { series: Series[]}) {
@@ -101,21 +108,26 @@ function CharacterCard({ c, seriesName }: { c: Character, seriesName: string }) 
 
 function CharacterList({ characters, searchText }: { characters: Character[], searchText: string }) {
     const text = searchText.toLowerCase().trim();
-    const matches = searchText ? characters.filter((c) => 
+    const matches = text ? characters.filter((c) => 
         c.name.toLowerCase().includes(text) || c.aliases?.some((n) => n.toLowerCase().includes(text))
     ) : characters;
-    const allCharacters = matches.map((c) => {
-        const seriesName = findSeriesName(SERIES, c.seriesId);
-        return (
-            <CharacterCard c={ c } seriesName= { seriesName } key={ c.id }/>
-        )
-    });
 
     return (
-        <div className=" gap-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 mt-6">
-            { allCharacters }
-        </div>
-    )    
+        <>
+            <h2 className=" text-lg font-semibold ">Characters</h2>
+            {matches.length > 0 ? (
+                <div className=" gap-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 mt-6">
+                    { matches.map((c) => (
+                        <CharacterCard c={ c } seriesName= { findSeriesName(SERIES, c.seriesId) } key={ c.id }/>
+                    ))}
+                </div>
+            ) : (
+                <p className="mt-3 mb-3 text-gray-500">
+                    No characters matched &ldquo;{searchText}&rdquo;.
+                </p>
+            )}
+        </>
+    )
 }
 
 function CharacterPage({ characters }: { characters: Character[]}) {
@@ -131,10 +143,10 @@ function CharacterPage({ characters }: { characters: Character[]}) {
 function HomePage({ series, characters }: { series: Series[], characters: Character[] }) {
     const [ searchText, setSearchText ] = useState("");
     return (
-        <>
+        <> 
             <SearchCard value={ searchText } onSearchChange={ setSearchText } />
             <SeriesList series={ series } searchText={ searchText } />
-            <CharacterList characters={ characters } searchText=  { searchText } />
+            {searchText.trim().length > 0 && <CharacterList characters={ characters } searchText=  { searchText } />}
         </>
     )
 }
