@@ -58,9 +58,9 @@ function SearchCard({
   );
 }
 
-function SeriesCard({ s }: { s: Series }) {
+function SeriesCard({ s, onSelect, }: { s: Series, onSelect: (id: string) => void }) {
   return (
-    <div className="card bg-base-100 shadow-sm">
+    <div className="card bg-base-100 shadow-sm cursor-pointer " onClick={ () => onSelect(s.id) }>
       <figure>
         <img src={s.coverImageUrl} alt={s.title} />
       </figure>
@@ -74,9 +74,11 @@ function SeriesCard({ s }: { s: Series }) {
 function SeriesList({
   series,
   searchText,
+  onSelectSeries
 }: {
   series: Series[];
   searchText: string;
+  onSelectSeries: (id: string) => void;
 }) {
   const text = searchText.toLowerCase().trim();
   const matches = text
@@ -94,7 +96,7 @@ function SeriesList({
       {matches.length > 0 ? (
         <div className="gap-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 mt-6">
           {matches.map((s) => (
-            <SeriesCard s={s} key={s.id} />
+            <SeriesCard s={s} key={s.id} onSelect={onSelectSeries}/>
           ))}
         </div>
       ) : (
@@ -115,8 +117,8 @@ function CharacterCard({
 }) {
   return (
     <div className="card bg-base-100 shadow-sm ">
-      <figure className=" relative ">
-        <img src={c.imageUrl} alt={c.name} />
+      <figure>
+        <img src={c.imageUrl} alt={c.name} className=" relative " />
       </figure>
       <div className=" card-body ">
         <h2 className="card-title">{c.name}</h2>
@@ -173,14 +175,17 @@ function CharacterList({
 function SeriesSpecificPage({
   characters,
   series,
+  onBack
 }: {
   characters: Character[];
   series: Series;
+  onBack: () => void
 }) {
   const [searchText, setSearchText] = useState("");
   const seriesCharacters = characters.filter((c) => c.seriesId === series.id);
   return (
     <>
+      <button className="btn mb-4" onClick={onBack}>← Back</button>
       <SearchCard
         value={searchText}
         onSearchChange={setSearchText}
@@ -200,15 +205,17 @@ function SeriesSpecificPage({
 function HomePage({
   series,
   characters,
+  onSelectSeries
 }: {
   series: Series[];
   characters: Character[];
+  onSelectSeries: (id: string) => void
 }) {
   const [searchText, setSearchText] = useState("");
   return (
     <>
       <SearchCard value={searchText} onSearchChange={setSearchText} />
-      <SeriesList series={series} searchText={searchText} />
+      <SeriesList series={series} searchText={searchText} onSelectSeries={onSelectSeries}/>
       {searchText.trim().length > 0 && (
         <CharacterList characters={characters} searchText={searchText} />
       )}
@@ -217,9 +224,22 @@ function HomePage({
 }
 
 export default function App() {
-  return (
-    <div className="p-8">
-      <SeriesSpecificPage series={SERIES[1]} characters={CHARACTERS} />
-    </div>
-  );
+  const [seriesId, setSeriesId] = useState<string | null>(null);
+
+  let page;
+  if (seriesId === null) {
+    page = (
+        <HomePage series={SERIES} characters={CHARACTERS} onSelectSeries={setSeriesId} />
+    );
+  } else {
+    const series = SERIES.find((s) => s.id === seriesId);
+    if (!series) {
+      throw new Error("No such series id");
+    }
+    page = (
+        <SeriesSpecificPage series={series} characters={CHARACTERS} onBack={ () => setSeriesId(null) } />
+    );
+  }
+
+  return <div className="p-8">{ page }</div>;
 }
