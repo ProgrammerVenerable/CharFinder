@@ -1,75 +1,51 @@
-# React + TypeScript + Vite
+# CharFinder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+CharFinder is a web app for looking up characters from manhwa and manhua series. Forgot who someone is, or want a quick refresher before the next chapter? Search by name or alias and see their role, relationships and a short summary.
 
-Currently, two official plugins are available:
+For now it covers series from Asura Scans only.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## React Compiler
+![CharFinder home page](docs/screenshot.jpg)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-## Expanding the ESLint configuration
+**Live demo:** _coming soon_
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Features
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **One search box for everything.** Search series and characters from the home page. Alternative titles and a character's other names count as matches too.
+- **Browse by series.** Click a series to see only its characters, and search within that series. Each card shows the chapter where the character first appears.
+- **Character details.** See a character's role, race, organization or sect, relationships, aliases and a short summary. Only the main details are shown, not everything about a character.
+- **Follow the relationships.** Click a related character to jump straight to their page.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Tech stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+React, TypeScript, Tailwind CSS, daisyUI
 
+## Getting started
+
+You need [Node.js](https://nodejs.org) and npm installed.
+
+```bash
+git clone <repo-url>
+cd charfinder
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+Then open the address printed in the terminal.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Data
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+There is no backend yet. The series and characters are stored in a data file inside the project. Each character has a name, aliases, role, race, organization, relationships, the chapter of their first appearance and a short summary.
 
-```
+## Status and roadmap
+
+CharFinder is an early version.
+
+- [ ] Add series from more sources
+- [ ] Move the data into an API with hosted images
+- [ ] Improve the styling
+
+## Disclaimer
+
+CharFinder is a fan-made project and is not affiliated with Asura Scans or the creators of the series it lists. Series titles, characters and artwork belong to their respective owners.
