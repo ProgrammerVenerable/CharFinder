@@ -26,7 +26,7 @@ React, TypeScript, Tailwind CSS, daisyUI
 You need [Node.js](https://nodejs.org) and npm installed.
 
 ```bash
-git clone <repo-url>
+git clone https://github.com/ProgrammerVenerable/CharFinder/
 cd charfinder
 npm install
 npm run dev
