@@ -1,4 +1,5 @@
-import type { Character,   } from "../data.js";
+import { Link } from "react-router";
+import type { Characters,   } from "../data.js";
 import { findSeriesName, SERIES } from "../data.js";
 
 
@@ -6,15 +7,13 @@ function CharacterCard({
   c,
   seriesName,
   showAppearanceChapter = false,
-  onSelect,
 }: {
-  c: Character;
+  c: Characters;
   seriesName?: string;
   showAppearanceChapter?: boolean;
-  onSelect: (id: string) => void;
 }) {
   return (
-    <div className="card bg-base-100 shadow-sm cursor-pointer hover:shadow-md " onClick={() => onSelect(c.id)}>
+    <Link to={`/characters/${c.id}`} className="card bg-base-100 shadow-sm cursor-pointer hover:shadow-md ">
       <figure>
         <img src={c.imageUrl} alt={c.name} />
       </figure>
@@ -27,7 +26,7 @@ function CharacterCard({
           </div>
         )}
       </div>
-    </div>
+    </Link>
   );
 }
 
@@ -36,13 +35,11 @@ export function CharacterList({
   searchText,
   showSeriesName = true,
   showAppearanceChapter = false,
-  onSelectCharacter,
 }: {
-  characters: Character[];
+  characters: Characters[];
   searchText: string;
   showSeriesName?: boolean;
   showAppearanceChapter?: boolean;
-  onSelectCharacter: (id: string) => void;
 }) {
   const text = searchText.toLowerCase().trim();
   const matches = text
@@ -66,7 +63,6 @@ export function CharacterList({
               }
               key={c.id}
               showAppearanceChapter={showAppearanceChapter}
-              onSelect={onSelectCharacter}
             />
           ))}
         </div>

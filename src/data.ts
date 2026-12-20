@@ -9,7 +9,7 @@ export type Series = {
 
 export type Relationship = { characterId: string; type: string };
 
-export type Character = {
+export type Characters = {
     id: string;
     seriesId: string;
     name: string;
@@ -30,7 +30,7 @@ const series1: Series = {
     alternativeTitles: ["A Grimoire Changed My Fate", "Madoseoreul Jupda Mabeopsaga Doeda", "마도서를 줍다 마법사가 되다"],
 }
 
-const char1: Character = {
+const char1: Characters = {
     id: "1",
     seriesId: series1.id,
     name: "Kim Yohan",
@@ -41,7 +41,7 @@ const char1: Character = {
     relationships: [{characterId: "2", type: "familiar"}]
 }
 
-const char2: Character = {
+const char2: Characters = {
     id: "2",
     seriesId: series1.id,
     name: "Grizzly",
@@ -53,7 +53,7 @@ const char2: Character = {
     relationships: [ { characterId: char1.id, type: "master" }]
 }
 
-const char3: Character = {
+const char3: Characters = {
     id: "3",
     seriesId: series1.id,
     name: "Shin Sion",
@@ -70,7 +70,7 @@ const series2: Series = {
     alternativeTitles: ["Cultivation and Exorcism Story",  "Chronicles of the Demon Slayer"]
 }
 
-const char4: Character = {
+const char4: Characters = {
     id: "4",
     seriesId: series2.id,
     name: "Mongryeon",
@@ -83,7 +83,7 @@ const char4: Character = {
     relationships: [ { characterId: "5", type: "disciple" }]
 }
 
-const char5: Character = {
+const char5: Characters = {
     id: "5",
     seriesId: series2.id,
     name: "Yise",
@@ -96,7 +96,7 @@ const char5: Character = {
     relationships: [ { characterId: char4.id, type: "master" }]
 }
 
-const char6: Character = {
+const char6: Characters = {
     id: "6",
     seriesId: series2.id,
     name: "Gong-Ah",
@@ -116,6 +116,17 @@ export function findSeriesName(series: Series[], id: string) {
     return matchedSeries.title;
     
 }
+
+export function findSeries(series: Series[], id: string) {
+    const matchedSeries = series.find((s) => s.id === id);
+    return matchedSeries;
+}
+
+export function findCharacter(characters: Characters[], id: string) {
+    const matchedSeries = characters.find((c) => c.id === id);
+    return matchedSeries;
+}
+
 
 export const SERIES = [
     series1,

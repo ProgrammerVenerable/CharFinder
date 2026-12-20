@@ -1,32 +1,55 @@
-import type { Character, Series } from "../data.js";
+import { findSeries, SERIES, type Characters } from "../data.js";
 import { SearchCard } from "../components/search_card";
 import { CharacterList } from "../components/characters";
+import { Link, useParams, useSearchParams } from "react-router";
+import NotFoundPage from "./not_found.js";
 
 
 export function SeriesSpecificPage({
   characters,
-  series,
-  searchText,
-  setSearchText,
-  onBack,
-  onSelectCharacter,
 }: {
-  characters: Character[];
-  series: Series;
-  searchText: string;
-  setSearchText: (text: string) => void;
-  onBack: () => void;
-  onSelectCharacter: (id: string) => void;
+  characters: Characters[];
 }) {
-  const seriesCharacters = characters.filter((c) => c.seriesId === series.id);
+  const { seriesId } = useParams();
+  const [ searchParams, setSearchParams ] = useSearchParams();
+
+  // Read the search text from the URL (?q=...)
+  const searchText = searchParams.get("q") ?? "";
+
+  // Write the search text to the URL
+  function handleSearchChange(text: string) {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (text) {
+          next.set("q", text);
+        } else {
+          next.delete("q"); // keep the URL clean when the box is empty
+        }
+        return next;
+      },
+      { replace: true } // don't add a history entry per keystroke
+    );
+  }
+
+
+  if (!seriesId) {
+    return (<NotFoundPage message="We couldn't find that series"/>);
+  }
+  const seriesCharacters = characters.filter((c) => c.seriesId === seriesId);
+  const series = findSeries(SERIES, seriesId);
+  
+  if (!series) {
+    return <NotFoundPage message="We couldn't find that series" />;
+  }
   return (
     <>
-      <button className="btn mb-4" onClick={onBack}>
+        <Link to="/" className="btn mb-4">
         ← Back
-      </button>
+        </Link>
       <SearchCard
         value={searchText}
-        onSearchChange={setSearchText}
+        onSearchChange={handleSearchChange}
         target={`character in "${series.title}"`}
       />
       <h1 className="text-3xl font-bold tracking-tight mb-6">{series.title}</h1>
@@ -35,7 +58,6 @@ export function SeriesSpecificPage({
         searchText={searchText}
         showSeriesName={false}
         showAppearanceChapter={true}
-        onSelectCharacter={onSelectCharacter}
       />
     </>
   );

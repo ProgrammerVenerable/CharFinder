@@ -1,7 +1,9 @@
-import type { Character } from "../data.js";
+import type { Characters } from "../data.js";
 import type { ReactNode } from "react";
 import { useEffect } from "react";
-import { findSeriesName, SERIES } from "../data.js";
+import { findCharacter, findSeriesName, SERIES } from "../data.js";
+import { Link, useNavigate, useParams } from "react-router";
+import NotFoundPage from "./not_found.js";
 
 
 // One small "label + value" block used in the details grid.
@@ -19,11 +21,9 @@ function InfoItem({ label, children }: { label: string; children: ReactNode }) {
 function RelationshipList({
   character,
   characters,
-  onSelectCharacter,
 }: {
-  character: Character;
-  characters: Character[];
-  onSelectCharacter: (id: string) => void;
+  character: Characters;
+  characters: Characters[];
 }) {
   const relationships = character.relationships ?? [];
 
@@ -35,23 +35,24 @@ function RelationshipList({
         if (!other) return null;
 
         return (
-          <li
+            <li
             key={r.characterId}
-            className="list-row cursor-pointer hover:bg-base-200"
-            onClick={() => onSelectCharacter(other.id)}
-          >
-            <img
-              className="size-12 rounded-full object-cover"
-              src={other.imageUrl}
-              alt={other.name}
-            />
-            <div>
-              <div className="font-semibold">{other.name}</div>
-              <div className="text-xs font-semibold uppercase opacity-60">
-                {r.type}
+            className="list-row hover:bg-base-200"
+            >
+              <Link to={`/characters/${other.id}`} >
+              <img
+                className="size-12 rounded-full object-cover"
+                src={other.imageUrl}
+                alt={other.name}
+              />
+              <div>
+                <div className="font-semibold">{other.name}</div>
+                <div className="text-xs font-semibold uppercase opacity-60">
+                  {r.type}
+                </div>
               </div>
-            </div>
-          </li>
+              </Link>
+            </li>
         );
       })}
     </ul>
@@ -59,20 +60,26 @@ function RelationshipList({
 }
 
 export function CharacterDetailPage({
-  character,
   characters,
-  onBack,
-  onSelectCharacter,
 }: {
-  character: Character;
-  characters: Character[];
-  onBack: () => void;
-  onSelectCharacter: (id: string) => void;
+  characters: Characters[];
 }) {
+  const navigate = useNavigate();
+  const { characterId } = useParams();
+
+  // Hooks first, before any early return.
   // Start at the top of the page whenever a different character is shown.
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [character.id]);
+  }, [characterId]);
+
+  if (!characterId) {
+    return (<NotFoundPage message="We couldn't find that character"/>);
+  }
+  const character = findCharacter(characters, characterId)
+  if (!character) {
+    return (<NotFoundPage message="We couldn't find that character"/>);
+  }
 
   const seriesName = findSeriesName(SERIES, character.seriesId);
   const aliases = character.aliases ?? [];
@@ -80,12 +87,12 @@ export function CharacterDetailPage({
   const hasRelationships = (character.relationships?.length ?? 0) > 0;
 
   return (
-    <div className="mx-auto max-w-5xl">
-      <button className="btn btn-ghost mb-4" onClick={onBack}>
+    <div className="mx-auto max-w-5xl back-button ">
+      <button className="btn btn-ghost mb-4" onClick={() => navigate(-1)} >
         ← Back
       </button>
 
-      <div className="card lg:card-side bg-base-100 shadow-sm">
+      <div className="card lg:card-side bg-base-100 shadow-sm character-image ">
         <figure className="max-h-96 lg:max-h-none lg:w-80 lg:shrink-0">
           <img
             src={character.imageUrl}
@@ -94,15 +101,15 @@ export function CharacterDetailPage({
           />
         </figure>
 
-        <div className="card-body gap-5">
+        <div className="card-body gap-5 names">
           <div>
             <h1 className="text-3xl font-bold tracking-tight">
               {character.name}
             </h1>
-              <p className="text-base-content/60">{seriesName}</p>
+              <Link to={ `/series/${character.seriesId}` } className="text-base-content/60">{seriesName}</Link>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 info-labels ">
             <span className="badge badge-primary capitalize">
               {character.role}
             </span>
@@ -116,7 +123,7 @@ export function CharacterDetailPage({
             </span>
           </div>
 
-          <p className="leading-relaxed text-base-content/80">
+          <p className="leading-relaxed text-base-content/80 character-summary ">
             {character.summary}
           </p>
 
@@ -147,7 +154,6 @@ export function CharacterDetailPage({
           <RelationshipList
             character={character}
             characters={characters}
-            onSelectCharacter={onSelectCharacter}
           />
         </section>
       )}
