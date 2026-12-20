@@ -44,7 +44,7 @@ CharFinder is an early version.
 
 - [ ] Add series from more sources
 - [ ] Move the data into an API with hosted images
-- [ ] Improve the styling
+- [✅] Improve the styling
 
 ## Disclaimer
 
