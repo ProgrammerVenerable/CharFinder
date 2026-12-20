@@ -18,16 +18,18 @@ export function HomePage({
   return (
     <>
       <SearchCard value={searchText} onSearchChange={setSearchText} />
-      <SeriesList
-        series={series}
-        searchText={searchText}
-      />
-      {searchText.trim().length > 0 && (
-        <CharacterList
-          characters={characters}
+      <div className="space-y-10">
+        <SeriesList
+          series={series}
           searchText={searchText}
         />
-      )}
+        {searchText.trim().length > 0 && (
+          <CharacterList
+            characters={characters}
+            searchText={searchText}
+          />
+        )}
+      </div>
     </>
   );
 }

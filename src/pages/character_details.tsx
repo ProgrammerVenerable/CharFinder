@@ -28,7 +28,7 @@ function RelationshipList({
   const relationships = character.relationships ?? [];
 
   return (
-    <ul className="list bg-base-100 rounded-box shadow-sm">
+    <ul className="list overflow-hidden rounded-box bg-base-100">
       {relationships.map((r) => {
         // Look up the other character; skip the row if the id doesn't exist.
         const other = characters.find((c) => c.id === r.characterId);
@@ -37,17 +37,20 @@ function RelationshipList({
         return (
             <li
             key={r.characterId}
-            className="list-row hover:bg-base-200"
+            className="list-row block p-0 transition-colors hover:bg-base-300"
             >
-              <Link to={`/characters/${other.id}`} >
+              <Link
+                to={`/characters/${other.id}`}
+                className="flex items-center gap-4 p-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary"
+              >
               <img
-                className="size-12 rounded-full object-cover"
+                className="size-14 shrink-0 rounded-full object-cover"
                 src={other.imageUrl}
                 alt={other.name}
               />
               <div>
                 <div className="font-semibold">{other.name}</div>
-                <div className="text-xs font-semibold uppercase opacity-60">
+                <div className="text-xs font-semibold uppercase tracking-wide text-base-content/60">
                   {r.type}
                 </div>
               </div>
@@ -87,13 +90,13 @@ export function CharacterDetailPage({
   const hasRelationships = (character.relationships?.length ?? 0) > 0;
 
   return (
-    <div className="mx-auto max-w-5xl back-button ">
-      <button className="btn btn-ghost mb-4" onClick={() => navigate(-1)} >
+    <div className="mx-auto max-w-5xl back-button">
+      <button className="btn btn-sm mb-4 border-base-300 bg-base-100 hover:bg-base-300" onClick={() => navigate(-1)} >
         ← Back
       </button>
 
-      <div className="card lg:card-side bg-base-100 shadow-sm character-image ">
-        <figure className="max-h-96 lg:max-h-none lg:w-80 lg:shrink-0">
+      <div className="card overflow-hidden bg-base-100 bg-linear-to-br from-primary/5 to-primary/20 md:card-side character-image">
+        <figure className="max-h-96 md:aspect-2/3 md:max-h-none md:w-72 md:shrink-0 lg:w-80">
           <img
             src={character.imageUrl}
             alt={character.name}
@@ -101,12 +104,12 @@ export function CharacterDetailPage({
           />
         </figure>
 
-        <div className="card-body gap-5 names">
+        <div className="card-body gap-5 p-5 sm:p-8 names">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight">
+            <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
               {character.name}
             </h1>
-              <Link to={ `/series/${character.seriesId}` } className="text-base-content/60">{seriesName}</Link>
+              <Link to={ `/series/${character.seriesId}` } className="mt-1 inline-block text-base text-base-content/60 transition-colors hover:text-secondary">{seriesName}</Link>
           </div>
 
           <div className="flex flex-wrap gap-2 info-labels ">
@@ -123,7 +126,7 @@ export function CharacterDetailPage({
             </span>
           </div>
 
-          <p className="leading-relaxed text-base-content/80 character-summary ">
+          <p className="max-w-prose text-base leading-relaxed text-base-content/80 character-summary">
             {character.summary}
           </p>
 
@@ -150,7 +153,7 @@ export function CharacterDetailPage({
 
       {hasRelationships && (
         <section className="mt-8">
-          <h2 className="mb-3 text-lg font-semibold">Relationships</h2>
+          <h2 className="mb-4 text-2xl font-semibold">Relationships</h2>
           <RelationshipList
             character={character}
             characters={characters}

@@ -1,2 +1,49 @@
 @import "tailwindcss";
-@plugin "daisyui";
+@plugin "daisyui" {
+  themes: false;
+}
+
+@theme {
+  --font-sans: "Fira Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Dark, purple-accented theme. Every daisyUI colour class reads from here. */
+@plugin "daisyui/theme" {
+  name: "charfinder";
+  default: true;
+  prefersdark: true;
+  color-scheme: dark;
+
+  /* base-200 = page, base-100 = cards and panels, base-300 = borders */
+  --color-base-100: #1f1a2e;
+  --color-base-200: #13121a;
+  --color-base-300: #363243;
+  --color-base-content: #ececf1;
+
+  --color-primary: #913fe2;
+  --color-primary-content: #ffffff;
+  --color-secondary: #c4a1f5;
+  --color-secondary-content: #1d0f30;
+  --color-accent: #f5b942;
+  --color-accent-content: #241a05;
+  --color-neutral: #363243;
+  --color-neutral-content: #ececf1;
+
+  --color-info: #5cb8f5;
+  --color-info-content: #06202f;
+  --color-success: #4ccb8a;
+  --color-success-content: #06251a;
+  --color-warning: #f5b942;
+  --color-warning-content: #241a05;
+  --color-error: #f26d6d;
+  --color-error-content: #2d0808;
+
+  --radius-selector: 0.25rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.375rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 0;
+  --noise: 0;
+}

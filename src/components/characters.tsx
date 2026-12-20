@@ -13,15 +13,21 @@ function CharacterCard({
   showAppearanceChapter?: boolean;
 }) {
   return (
-    <Link to={`/characters/${c.id}`} className="card bg-base-100 shadow-sm cursor-pointer hover:shadow-md ">
-      <figure>
-        <img src={c.imageUrl} alt={c.name} />
+    <Link to={`/characters/${c.id}`} className="group card overflow-hidden bg-base-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
+      <figure className="overflow-hidden">
+        <img
+          src={c.imageUrl}
+          alt={c.name}
+          className="aspect-3/4 w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
+        />
       </figure>
-      <div className=" card-body ">
-        <h2 className="card-title">{c.name}</h2>
-        {seriesName !== undefined && <p>{seriesName}</p>}
+      <div className="card-body gap-1 p-3">
+        <h2 className="text-sm font-semibold leading-snug transition-colors group-hover:text-secondary">{c.name}</h2>
+        {seriesName !== undefined && (
+          <p className="text-xs text-base-content/60">{seriesName}</p>
+        )}
         {showAppearanceChapter && (
-          <div className=" absolute badge badge-soft badge-accent top-2 right-5 ">
+          <div className="badge badge-sm absolute top-2 right-2 border-0 bg-base-200/90 font-semibold text-base-content">
             Ch.{c.firstAppearanceChapter}
           </div>
         )}
@@ -51,10 +57,10 @@ export function CharacterList({
     : characters;
 
   return (
-    <>
-      <h2 className=" text-lg font-semibold ">Characters</h2>
+    <section>
+      <h2 className="text-2xl font-semibold">Characters</h2>
       {matches.length > 0 ? (
-        <div className=" gap-4 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 mt-6">
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
           {matches.map((c) => (
             <CharacterCard
               c={c}
@@ -67,8 +73,8 @@ export function CharacterList({
           ))}
         </div>
       ) : (
-        <p className="mt-3 mb-3 text-gray-500">No characters matched.</p>
+        <p className="mt-4 text-base-content/60">No characters matched.</p>
       )}
-    </>
+    </section>
   );
 }
