@@ -44,7 +44,7 @@ export function SeriesSpecificPage({
   }
   return (
     <>
-        <Link to="/" className="btn mb-4">
+        <Link to="/" className="btn btn-sm mb-4 border-base-300 bg-base-100 hover:bg-base-300">
         ← Back
         </Link>
       <SearchCard
@@ -52,7 +52,7 @@ export function SeriesSpecificPage({
         onSearchChange={handleSearchChange}
         target={`character in "${series.title}"`}
       />
-      <h1 className="text-3xl font-bold tracking-tight mb-6">{series.title}</h1>
+      <h1 className="mb-6 text-3xl font-bold tracking-tight sm:text-4xl">{series.title}</h1>
       <CharacterList
         characters={seriesCharacters}
         searchText={searchText}
