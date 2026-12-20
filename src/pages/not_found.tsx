@@ -9,9 +9,9 @@ export default function NotFoundPage({
 }: NotFoundPageProps) {
   return (
     <div className="mx-auto max-w-xl py-12">
-      <div className="card bg-base-100 shadow-sm">
+      <div className="card bg-base-100 bg-linear-to-br from-primary/5 to-primary/20">
         <div className="card-body items-center px-6 py-12 text-center">
-          <p className="text-7xl font-bold tracking-tight text-primary md:text-8xl">
+          <p className="text-7xl font-bold tracking-tight text-secondary md:text-8xl">
             404
           </p>
           <h1 className="mt-2 text-2xl font-bold tracking-tight md:text-3xl">
@@ -20,7 +20,7 @@ export default function NotFoundPage({
  
           <div className="my-4 h-px w-48 bg-base-300" />
  
-          <p className="max-w-md text-base-content/60">{message}</p>
+          <p className="max-w-md text-base text-base-content/70">{message}</p>
  
           <Link to="/" className="btn btn-primary group mt-6">
             <span

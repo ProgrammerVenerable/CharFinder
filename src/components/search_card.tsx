@@ -7,7 +7,7 @@ type SearchBarProps = {
 // onSearchChange, the function to show what the user typed
 function SearchBar({ value, onSearchChange }: SearchBarProps) {
   return (
-    <label className="input w-full">
+    <label className="input h-11 w-full bg-base-100 transition-colors focus-within:border-primary focus-within:outline-primary">
       <svg
         className="h-[1em] opacity-50"
         xmlns="http://www.w3.org/2000/svg"
@@ -48,9 +48,9 @@ export function SearchCard({
   target = "series or character",
 }: SearchCardProps) {
   return (
-    <div className="card bg-base-100 w-full shadow-sm">
-      <div className="card-body">
-        <h2 className="card-title">Search {target}</h2>
+    <div className="card mb-8 w-full bg-linear-to-r from-primary/5 to-primary/20">
+      <div className="card-body gap-3 p-4 sm:p-6">
+        <h2 className="card-title text-lg sm:text-xl">Search {target}</h2>
         <SearchBar value={value} onSearchChange={onSearchChange} />
       </div>
     </div>
