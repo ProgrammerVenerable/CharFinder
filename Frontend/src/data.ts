@@ -77,7 +77,8 @@ const char4: Characters = {
     imageUrl: "https://placehold.co/200x300",
     role: "main",
     aliases: ["Head of the Gwisu Temple"], //TODO
-    summary: "Leader of the ",
+    summary: "Leader of the Gwisu Temple",
+    race: "Dokkaebis",
     firstAppearanceChapter: 1,
     organisation: ["Gwisu Temple"],
     relationships: [ { characterId: "5", type: "disciple" }]
