@@ -1,9 +1,23 @@
 import express from "express";
 import type { Express, Request, Response } from "express";
-import { handlerGetAllSeries } from "./api/series";
-import { handlerGetAllCharacters } from "./api/characters";
+import { handlerGetAllSeries } from "./api/series.js";
+import { handlerGetAllCharacters } from "./api/characters.js";
+import postgres from "postgres";
+import { migrate } from "drizzle-orm/postgres-js/migrator";
+import { drizzle } from "drizzle-orm/postgres-js";
+import { config } from "./config.js";
+
+
+const migrationClient = postgres(config.db.dbURL, { max: 1 });
+try {
+    await migrate(drizzle(migrationClient), config.db.migrationConfig);
+} finally{
+    await migrationClient.end();
+}
+
 
 const app: Express = express();
+const port = config.api.port;
 
 app.use(express.json());
 
@@ -14,4 +28,6 @@ app.get("/", (req: Request, res: Response) => {
 app.get("/api/series", handlerGetAllSeries);
 app.get("/api/characters", handlerGetAllCharacters);
 
-app.listen(3000);
+app.listen(port, () => {
+    console.log(`App listening on port ${port}`);
+});

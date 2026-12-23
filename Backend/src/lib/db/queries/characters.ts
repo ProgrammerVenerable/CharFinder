@@ -1,6 +1,6 @@
 import { eq } from "drizzle-orm";
-import { db } from "..";
-import { characters, relationships } from "../schema";
+import { db } from "../index.js";
+import { characters, relationships } from "../schema.js";
 
 export async function getAllCharacters() {
     const [allCharacters, allRelationships] = await Promise.all([

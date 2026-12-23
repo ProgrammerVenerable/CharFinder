@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { getAllCharacters } from "../lib/db/queries/characters";
+import { getAllCharacters } from "../lib/db/queries/characters.js";
 
 export async function handlerGetAllCharacters(req: Request, res: Response) {
     const characters = await getAllCharacters();
