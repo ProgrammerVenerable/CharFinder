@@ -7,7 +7,13 @@ export type Series = {
     alternativeTitles: string[];
 }
 
-export type Relationship = { characterId: string; type: string };
+// Same shape the API returns: relatedCharacterId is the *other* character.
+export type Relationship = {
+    characterId: number;
+    relatedCharacterId: number;
+    relatedName: string;
+    type: string;
+};
 
 export type Characters = {
     id: string;
@@ -38,7 +44,7 @@ const char1: Characters = {
     role: "main",
     summary: "Main Protaganist, broke college student",
     firstAppearanceChapter: 1,
-    relationships: [{characterId: "2", type: "familiar"}]
+    relationships: [{ characterId: 1, relatedCharacterId: 2, relatedName: "Grizzly", type: "familiar" }]
 }
 
 const char2: Characters = {
@@ -50,7 +56,7 @@ const char2: Characters = {
     aliases: ["Invisible vampire"],
     summary: "The creature that comes out of the Mysteries Of Insects Grimoire. Loves meat and milk",
     firstAppearanceChapter: 1,
-    relationships: [ { characterId: char1.id, type: "master" }]
+    relationships: [{ characterId: 2, relatedCharacterId: 1, relatedName: "Kim Yohan", type: "master" }]
 }
 
 const char3: Characters = {
@@ -81,7 +87,7 @@ const char4: Characters = {
     race: "Dokkaebis",
     firstAppearanceChapter: 1,
     organisation: ["Gwisu Temple"],
-    relationships: [ { characterId: "5", type: "disciple" }]
+    relationships: [{ characterId: 4, relatedCharacterId: 5, relatedName: "Yise", type: "disciple" }]
 }
 
 const char5: Characters = {
@@ -94,7 +100,7 @@ const char5: Characters = {
     race: "Dokkaebis",
     firstAppearanceChapter: 1,
     organisation: ["Gwisu Temple"],
-    relationships: [ { characterId: char4.id, type: "master" }]
+    relationships: [{ characterId: 5, relatedCharacterId: 4, relatedName: "Mongryeon", type: "master" }]
 }
 
 const char6: Characters = {

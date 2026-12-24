@@ -1,4 +1,4 @@
-import type { Characters } from "../data.js";
+import type { Characters, Relationship } from "../data.js";
 import type { ReactNode } from "react";
 import { useEffect } from "react";
 import { findCharacter, findSeriesName, SERIES } from "../data.js";
@@ -19,45 +19,32 @@ function InfoItem({ label, children }: { label: string; children: ReactNode }) {
 }
 
 function RelationshipList({
-  character,
-  characters,
+  relationships,
 }: {
-  character: Characters;
-  characters: Characters[];
+  relationships: Relationship[];
 }) {
-  const relationships = character.relationships ?? [];
-
   return (
     <ul className="list overflow-hidden rounded-box bg-base-100">
-      {relationships.map((r) => {
-        // Look up the other character; skip the row if the id doesn't exist.
-        const other = characters.find((c) => c.id === r.characterId);
-        if (!other) return null;
-
-        return (
-            <li
-            key={r.characterId}
-            className="list-row block p-0 transition-colors hover:bg-base-300"
-            >
-              <Link
-                to={`/characters/${other.id}`}
-                className="flex items-center gap-4 p-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary"
-              >
-              <img
-                className="size-14 shrink-0 rounded-full object-cover"
-                src={other.imageUrl}
-                alt={other.name}
-              />
-              <div>
-                <div className="font-semibold">{other.name}</div>
-                <div className="text-xs font-semibold uppercase tracking-wide text-base-content/60">
-                  {r.type}
-                </div>
+      {relationships.map((r) => (
+        // Two characters can have more than one relationship, so the key needs the type too.
+        <li
+          key={`${r.relatedCharacterId}-${r.type}`}
+          className="list-row block p-0 transition-colors hover:bg-base-300"
+        >
+          <Link
+            to={`/characters/${r.relatedCharacterId}`}
+            className="flex items-center gap-4 p-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary"
+          >
+            {/* TODO: add the image back once the API returns image URLs */}
+            <div>
+              <div className="font-semibold">{r.relatedName}</div>
+              <div className="text-xs font-semibold uppercase tracking-wide text-base-content/60">
+                {r.type}
               </div>
-              </Link>
-            </li>
-        );
-      })}
+            </div>
+          </Link>
+        </li>
+      ))}
     </ul>
   );
 }
@@ -87,7 +74,7 @@ export function CharacterDetailPage({
   const seriesName = findSeriesName(SERIES, character.seriesId);
   const aliases = character.aliases ?? [];
   const organisations = character.organisation ?? [];
-  const hasRelationships = (character.relationships?.length ?? 0) > 0;
+  const relationships = character.relationships ?? [];
 
   return (
     <div className="mx-auto max-w-5xl back-button">
@@ -151,13 +138,10 @@ export function CharacterDetailPage({
         </div>
       </div>
 
-      {hasRelationships && (
+      {relationships.length > 0 && (
         <section className="mt-8">
           <h2 className="mb-4 text-2xl font-semibold">Relationships</h2>
-          <RelationshipList
-            character={character}
-            characters={characters}
-          />
+          <RelationshipList relationships={relationships} />
         </section>
       )}
     </div>
