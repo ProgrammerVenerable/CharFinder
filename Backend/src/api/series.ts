@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { getAllSeries } from "../lib/db/queries/series.js";
+import { getAllSeries } from "../db/queries/series.js";
 
 export async function handlerGetAllSeries(req: Request, res: Response) {
     const series = await getAllSeries();

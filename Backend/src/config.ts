@@ -1,6 +1,6 @@
 import type { MigrationConfig } from "drizzle-orm/migrator";
 
-import { migrationConfig } from "./lib/db/migration_config.js";
+import { migrationConfig } from "./db/migration_config.js";
 
 try {
     process.loadEnvFile();
