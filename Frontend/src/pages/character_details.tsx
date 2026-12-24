@@ -63,10 +63,9 @@ export function CharacterDetailPage({
     window.scrollTo(0, 0);
   }, [characterId]);
 
-  if (!characterId) {
-    return (<NotFoundPage message="We couldn't find that character"/>);
-  }
-  const character = findCharacter(characters, characterId)
+  // URL params are always strings. A missing or non-numeric id becomes NaN,
+  // which matches nothing, so it falls through to the not-found page.
+  const character = findCharacter(characters, Number(characterId));
   if (!character) {
     return (<NotFoundPage message="We couldn't find that character"/>);
   }

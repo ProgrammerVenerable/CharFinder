@@ -1,7 +1,7 @@
 export type Role = "main" | "supporting" | "antagonist" | "minor" | "love interest";
 
 export type Series = {
-    id: string;
+    id: number;
     title: string;
     coverImageUrl: string;
     alternativeTitles: string[];
@@ -16,8 +16,8 @@ export type Relationship = {
 };
 
 export type Characters = {
-    id: string;
-    seriesId: string;
+    id: number;
+    seriesId: number;
     name: string;
     aliases?: string[];
     imageUrl: string;
@@ -30,14 +30,14 @@ export type Characters = {
 }
 
 const series1: Series = {
-    id: "1",
+    id: 1,
     title: "Pick Up a Grimoire, Become a Mage",
     coverImageUrl: "https://placehold.co/200x300",
     alternativeTitles: ["A Grimoire Changed My Fate", "Madoseoreul Jupda Mabeopsaga Doeda", "마도서를 줍다 마법사가 되다"],
 }
 
 const char1: Characters = {
-    id: "1",
+    id: 1,
     seriesId: series1.id,
     name: "Kim Yohan",
     imageUrl: "https://placehold.co/200x300",
@@ -48,7 +48,7 @@ const char1: Characters = {
 }
 
 const char2: Characters = {
-    id: "2",
+    id: 2,
     seriesId: series1.id,
     name: "Grizzly",
     imageUrl: "https://placehold.co/200x300",
@@ -60,7 +60,7 @@ const char2: Characters = {
 }
 
 const char3: Characters = {
-    id: "3",
+    id: 3,
     seriesId: series1.id,
     name: "Shin Sion",
     imageUrl: "https://placehold.co/200x300",
@@ -70,14 +70,14 @@ const char3: Characters = {
 }
 
 const series2: Series = {
-    id: "2",
+    id: 2,
     title: "The Tale of Cultivation and Demon Extermination",
     coverImageUrl: "https://placehold.co/200x300",
     alternativeTitles: ["Cultivation and Exorcism Story",  "Chronicles of the Demon Slayer"]
 }
 
 const char4: Characters = {
-    id: "4",
+    id: 4,
     seriesId: series2.id,
     name: "Mongryeon",
     imageUrl: "https://placehold.co/200x300",
@@ -91,7 +91,7 @@ const char4: Characters = {
 }
 
 const char5: Characters = {
-    id: "5",
+    id: 5,
     seriesId: series2.id,
     name: "Yise",
     imageUrl: "https://placehold.co/200x300",
@@ -104,7 +104,7 @@ const char5: Characters = {
 }
 
 const char6: Characters = {
-    id: "6",
+    id: 6,
     seriesId: series2.id,
     name: "Gong-Ah",
     imageUrl: "https://placehold.co/200x300",
@@ -115,7 +115,7 @@ const char6: Characters = {
     organisation: ["Gwisu Temple"]
 }
 
-export function findSeriesName(series: Series[], id: string) {
+export function findSeriesName(series: Series[], id: number) {
     const matchedSeries = series.find((s) => s.id === id);
     if (!matchedSeries) {
         throw new Error("Include the missing series");
@@ -124,12 +124,12 @@ export function findSeriesName(series: Series[], id: string) {
     
 }
 
-export function findSeries(series: Series[], id: string) {
+export function findSeries(series: Series[], id: number) {
     const matchedSeries = series.find((s) => s.id === id);
     return matchedSeries;
 }
 
-export function findCharacter(characters: Characters[], id: string) {
+export function findCharacter(characters: Characters[], id: number) {
     const matchedSeries = characters.find((c) => c.id === id);
     return matchedSeries;
 }

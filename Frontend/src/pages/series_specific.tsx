@@ -32,13 +32,12 @@ export function SeriesSpecificPage({
     );
   }
 
+  // URL params are always strings. A missing or non-numeric id becomes NaN,
+  // which matches nothing, so it falls through to the not-found page.
+  const id = Number(seriesId);
+  const seriesCharacters = characters.filter((c) => c.seriesId === id);
+  const series = findSeries(SERIES, id);
 
-  if (!seriesId) {
-    return (<NotFoundPage message="We couldn't find that series"/>);
-  }
-  const seriesCharacters = characters.filter((c) => c.seriesId === seriesId);
-  const series = findSeries(SERIES, seriesId);
-  
   if (!series) {
     return <NotFoundPage message="We couldn't find that series" />;
   }
