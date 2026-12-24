@@ -1,10 +1,14 @@
 import { Request, Response } from "express";
 import { getAllCharacters, getCharacter, getCharactersForSeries } from "../db/queries/characters.js";
-import { error } from "node:console";
 
 export async function handlerGetAllCharacters(req: Request, res: Response) {
-    const characters = await getAllCharacters();
+    const page = Number(req.query.page ?? 1);
 
+    if (!Number.isInteger(page) || page <= 0 || page > 100_000) {
+        return res.status(400).json({ error: "Page must be a positive number" });
+    }
+
+    const characters = await getAllCharacters(page, 2);
     res.status(200).json(characters);
 }
 
@@ -27,9 +31,7 @@ export async function handlerGetCharactersForSeries(req: Request, res: Response)
 
     if (!characters) {
         return res.status(404).json({ error: "Series not found" })
-    } else if (characters?.length === 0) {
-        return res.status(200).json({message: "No characters in the series"});
-    }
+    } 
 
     res.status(200).json(characters);
 }
