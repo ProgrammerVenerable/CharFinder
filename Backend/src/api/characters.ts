@@ -8,7 +8,7 @@ export async function handlerGetAllCharacters(req: Request, res: Response) {
         return res.status(400).json({ error: "Page must be a positive number" });
     }
 
-    const characters = await getAllCharacters(page, 2);
+    const characters = await getAllCharacters(page, 20);
     res.status(200).json(characters);
 }
 

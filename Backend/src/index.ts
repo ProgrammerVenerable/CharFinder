@@ -1,5 +1,5 @@
 import express from "express";
-import type { Express, Request, Response } from "express";
+import type { Express, Request, Response, NextFunction } from "express";
 import { handlerGetAllSeries, handlerGetSeries } from "./api/series.js";
 import { handlerGetAllCharacters, handlerGetCharacter, handlerGetCharactersForSeries } from "./api/characters.js";
 import postgres from "postgres";
@@ -19,7 +19,15 @@ try {
 const app: Express = express();
 const port = config.api.port;
 
+const middlewareLogResponses = (req: Request, res: Response, next: NextFunction) => {
+    res.on("finish", () => {
+        console.log(` ${req.method} ${req.url} - Status: ${res.statusCode}`);
+    });
+    next();
+}
+
 app.use(express.json());
+app.use(middlewareLogResponses);
 
 app.get("/", (req: Request, res: Response) => {
     res.send("Welcome to charfinder");

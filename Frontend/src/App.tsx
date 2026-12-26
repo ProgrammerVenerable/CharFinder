@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CHARACTERS, SERIES } from "./data.js";
+import { CHARACTERS, } from "./data.js";
 import { CharacterDetailPage } from "./pages/character_details.js";
 import { HomePage } from "./pages/home.js";
 import { NavBar } from "./components/nav_bar.js";
@@ -19,8 +19,6 @@ export default function App() {
             path="/"
             element={
               <HomePage
-                series={SERIES}
-                characters={CHARACTERS}
                 searchText={homeSearchText}
                 setSearchText={setHomeSearchText}
               />
