@@ -35,7 +35,11 @@ function RelationshipList({
             to={`/characters/${r.relatedCharacterId}`}
             className="flex items-center gap-4 p-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-secondary"
           >
-            {/* TODO: add the image back once the API returns image URLs */}
+            <img
+                className="size-14 shrink-0 rounded-full object-cover"
+                src={r.relatedImageUrl  ?? "https://placehold.co/200x300"}
+                alt={r.relatedName}
+              />
             <div>
               <div className="font-semibold">{r.relatedName}</div>
               <div className="text-xs font-semibold uppercase tracking-wide text-base-content/60">
@@ -84,7 +88,7 @@ export function CharacterDetailPage({
       <div className="card overflow-hidden bg-base-100 bg-linear-to-br from-primary/5 to-primary/20 md:card-side character-image">
         <figure className="max-h-96 md:aspect-2/3 md:max-h-none md:w-72 md:shrink-0 lg:w-80">
           <img
-            src={character.imageUrl}
+            src={character.imageUrl ?? "https://placehold.co/200x300"}
             alt={character.name}
             className="h-full w-full object-cover"
           />
