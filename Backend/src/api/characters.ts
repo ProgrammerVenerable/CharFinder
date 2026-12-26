@@ -1,33 +1,32 @@
 import { Request, Response } from "express";
 import { getAllCharacters, getCharacter, getCharactersForSeries } from "../db/queries/characters.js";
+import { parseIdParam, parseListQuery } from "./validate.js";
 
 export async function handlerGetAllCharacters(req: Request, res: Response) {
-    const page = Number(req.query.page ?? 1);
-
-    if (!Number.isInteger(page) || page <= 0 || page > 100_000) {
-        return res.status(400).json({ error: "Page must be a positive number" });
+    const query = parseListQuery(req.query);
+    if (!query.ok) {
+        return res.status(400).json({ error: query.error });
     }
 
-    const characters = await getAllCharacters(page, 20);
+    const characters = await getAllCharacters(query.page, 20, query.search);
     res.status(200).json(characters);
 }
 
 export async function handlerGetCharactersForSeries(req: Request, res: Response){
-    const { seriesId } = req.params;
+    const param = parseIdParam(req.params);
 
-    // 1. Check that it exists and is a single string (prevents array injection)
-    if (typeof seriesId !== 'string' || seriesId.trim() === '') {
-    return res.status(400).json({ error: "Series id must be a positive number" });
+    if (!param.ok) {
+        return res.status(400).json({ error: param.error })
     }
 
-    const parsedId = Number(seriesId);
+    const parsedId = param.id
 
-    // 2. Check that it is an integer greater than 0
-    if (!Number.isInteger(parsedId) || parsedId <= 0 || parsedId > 2_147_483_647) {
-    return res.status(400).json({ error: "Series id must be a positive number" });
+    const query = parseListQuery(req.query);
+    if (!query.ok) {
+        return res.status(400).json({ error: query.error });
     }
 
-    const characters = await getCharactersForSeries(parsedId);
+    const characters = await getCharactersForSeries(parsedId, query.page, 20, query.search);
 
     if (!characters) {
         return res.status(404).json({ error: "Series not found" })
@@ -37,17 +36,13 @@ export async function handlerGetCharactersForSeries(req: Request, res: Response)
 }
 
 export async function handlerGetCharacter(req: Request, res: Response) {
-    const { id } = req.params;
+    const param = parseIdParam(req.params);
 
-    if (typeof id !== 'string' || id.trim() === '') {
-    return res.status(400).json({ error: "Character id must be a positive number" });
+    if (!param.ok) {
+        return res.status(400).json({ error: param.error })
     }
 
-    const parsedId = Number(id);
-
-    if (!Number.isInteger(parsedId) || parsedId <= 0 || parsedId > 2_147_483_647) {
-        return res.status(400).json({ error: "Character id must be a positive number" });
-    }
+    const parsedId = param.id
 
     const character = await getCharacter(parsedId);
 

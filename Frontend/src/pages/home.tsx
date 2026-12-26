@@ -15,7 +15,7 @@ export function HomePage({
   setSearchText: (text: string) => void;
 }) {
   const series = useApi<DataResult<Series>>("/api/series");
-  const characters = useApi<Characters[]>("/api/characters");
+  const characters = useApi<DataResult<Characters>>("/api/characters");
 
   const error = series.error ?? characters.error;
   if (error) return <ErrorPage error={error} />;
@@ -39,7 +39,7 @@ export function HomePage({
         />
         {searchText.trim().length > 0 && (
           <CharacterList
-            characters={characters.data}
+            characters={characters.data.items}
             searchText={searchText}
           />
         )}

@@ -1,10 +1,10 @@
 import { eq, asc, ilike, or, sql } from "drizzle-orm";
 import { db } from "../index.js";
+import { toSearchPattern } from "../search.js";
 import { series } from "../schema.js";
 
 export async function getAllSeries(page: number, pageSize: number, search: string) {
-    // % and _ are wildcards in ILIKE, so escape them to match them literally.
-    const pattern = `%${search.replace(/[\\%_]/g, "\\$&")}%`;
+    const pattern = toSearchPattern(search);
 
     const where = search
         ? or(

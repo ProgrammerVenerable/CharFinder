@@ -1,4 +1,4 @@
-import { type Series, type Characters } from "../types.js";
+import { type Series, type Characters, type DataResult } from "../types.js";
 import { SearchCard } from "../components/search_card";
 import { CharacterList } from "../components/characters";
 import { Link, useParams, useSearchParams } from "react-router";
@@ -12,7 +12,7 @@ export function SeriesSpecificPage() {
   const seriesData = useApi<Series>(
     `/api/series/${encodeURIComponent(seriesId ?? "")}`,
   );
-  const characterData = useApi<Characters[]>(
+  const characterData = useApi<DataResult<Characters>>(
     `/api/series/${encodeURIComponent(seriesId ?? "")}/characters`,
   );
 
@@ -64,7 +64,7 @@ export function SeriesSpecificPage() {
       )}
       {series && seriesCharacters ? (
         <CharacterList
-          characters={seriesCharacters}
+          characters={seriesCharacters.items}
           searchText={searchText}
           showSeriesName={false}
           showAppearanceChapter={true}

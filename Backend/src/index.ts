@@ -42,8 +42,8 @@ app.get("/", (req: Request, res: Response) => {
 
 app.get("/api/series", handlerGetAllSeries);
 app.get("/api/characters", handlerGetAllCharacters);
-app.get("/api/series/:seriesId", handlerGetSeries);
-app.get("/api/series/:seriesId/characters", handlerGetCharactersForSeries);
+app.get("/api/series/:id", handlerGetSeries);
+app.get("/api/series/:id/characters", handlerGetCharactersForSeries);
 app.get("/api/characters/:id", handlerGetCharacter);
 
 // These must stay after all the routes.
