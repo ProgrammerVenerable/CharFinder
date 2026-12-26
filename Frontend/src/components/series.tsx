@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import type { Series } from "../data.js";
+import type { Series } from "../types.js";
 
 
 function SeriesCard({

@@ -1,4 +1,4 @@
-import type { Characters, Relationship } from "../data.js";
+import type { Characters, Relationship } from "../types.js";
 import type { ReactNode } from "react";
 import { useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router";

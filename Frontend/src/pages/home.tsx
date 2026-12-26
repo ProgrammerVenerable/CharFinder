@@ -1,4 +1,4 @@
-import type { Characters, Series, DataResult } from "../data.js";
+import type { Characters, Series, DataResult } from "../types.js";
 import { SeriesList } from "../components/series.js";
 import { SearchCard } from "../components/search_card.js";
 import { CharacterList } from "../components/characters.js";

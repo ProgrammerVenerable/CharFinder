@@ -1,4 +1,4 @@
-import { type Series, type Characters } from "../data.js";
+import { type Series, type Characters } from "../types.js";
 import { SearchCard } from "../components/search_card";
 import { CharacterList } from "../components/characters";
 import { Link, useParams, useSearchParams } from "react-router";
