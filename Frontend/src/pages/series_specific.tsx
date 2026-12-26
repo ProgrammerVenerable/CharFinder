@@ -1,17 +1,20 @@
-import { findSeries, SERIES, type Characters } from "../data.js";
+import { type Series, type Characters } from "../data.js";
 import { SearchCard } from "../components/search_card";
 import { CharacterList } from "../components/characters";
 import { Link, useParams, useSearchParams } from "react-router";
-import NotFoundPage from "./not_found.js";
+import { useApi } from "../api.js";
+import { ErrorPage } from "./error.js";
+import { LoadingCards } from "../components/status.js";
 
-
-export function SeriesSpecificPage({
-  characters,
-}: {
-  characters: Characters[];
-}) {
+export function SeriesSpecificPage() {
   const { seriesId } = useParams();
-  const [ searchParams, setSearchParams ] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const seriesData = useApi<Series>(
+    `/api/series/${encodeURIComponent(seriesId ?? "")}`,
+  );
+  const characterData = useApi<Characters[]>(
+    `/api/series/${encodeURIComponent(seriesId ?? "")}/characters`,
+  );
 
   // Read the search text from the URL (?q=...)
   const searchText = searchParams.get("q") ?? "";
@@ -28,36 +31,47 @@ export function SeriesSpecificPage({
         }
         return next;
       },
-      { replace: true } // don't add a history entry per keystroke
+      { replace: true }, // don't add a history entry per keystroke
     );
   }
 
-  // URL params are always strings. A missing or non-numeric id becomes NaN,
-  // which matches nothing, so it falls through to the not-found page.
-  const id = Number(seriesId);
-  const seriesCharacters = characters.filter((c) => c.seriesId === id);
-  const series = findSeries(SERIES, id);
+  const errorForCharacters = characterData.error;
+  const errorForSeries = seriesData.error;
+  const { data: series } = seriesData;
+  const { data: seriesCharacters } = characterData;
 
-  if (!series) {
-    return <NotFoundPage message="We couldn't find that series" />;
+  if (errorForSeries || errorForCharacters) {
+    return <ErrorPage error={errorForSeries || errorForCharacters} />;
   }
+
   return (
     <>
-        <Link to="/" className="btn btn-sm mb-4 border-base-300 bg-base-100 hover:bg-base-300">
+      <Link
+        to="/"
+        className="btn btn-sm mb-4 border-base-300 bg-base-100 hover:bg-base-300"
+      >
         ← Back
-        </Link>
+      </Link>
       <SearchCard
         value={searchText}
         onSearchChange={handleSearchChange}
-        target={`character in "${series.title}"`}
+        target={series ? `character in "${series.title}"` : "character"}
       />
-      <h1 className="mb-6 text-3xl font-bold tracking-tight sm:text-4xl">{series.title}</h1>
-      <CharacterList
-        characters={seriesCharacters}
-        searchText={searchText}
-        showSeriesName={false}
-        showAppearanceChapter={true}
-      />
+      {series && (
+        <h1 className="mb-6 text-3xl font-bold tracking-tight sm:text-4xl">
+          {series.title}
+        </h1>
+      )}
+      {series && seriesCharacters ? (
+        <CharacterList
+          characters={seriesCharacters}
+          searchText={searchText}
+          showSeriesName={false}
+          showAppearanceChapter={true}
+        />
+      ) : (
+        <LoadingCards />
+      )}
     </>
   );
 }

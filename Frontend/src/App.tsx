@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { CHARACTERS, } from "./data.js";
 import { CharacterDetailPage } from "./pages/character_details.js";
 import { HomePage } from "./pages/home.js";
 import { ErrorBoundary } from "./components/error_boundary.js";
@@ -31,9 +30,7 @@ export default function App() {
           <Route
             path="/series/:seriesId"
             element={
-              <SeriesSpecificPage
-                characters={CHARACTERS}
-              />
+              <SeriesSpecificPage/>
             }
           />
 

@@ -1,31 +1,37 @@
 import express from "express";
 import type { Express, Request, Response, NextFunction } from "express";
 import { handlerGetAllSeries, handlerGetSeries } from "./api/series.js";
-import { handlerGetAllCharacters, handlerGetCharacter, handlerGetCharactersForSeries } from "./api/characters.js";
+import {
+    handlerGetAllCharacters,
+    handlerGetCharacter,
+    handlerGetCharactersForSeries,
+} from "./api/characters.js";
 import { errorHandler, handlerApiNotFound } from "./api/errors.js";
 import postgres from "postgres";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { config } from "./config.js";
 
-
 const migrationClient = postgres(config.db.dbURL, { max: 1 });
 try {
     await migrate(drizzle(migrationClient), config.db.migrationConfig);
-} finally{
+} finally {
     await migrationClient.end();
 }
-
 
 const app: Express = express();
 const port = config.api.port;
 
-const middlewareLogResponses = (req: Request, res: Response, next: NextFunction) => {
+const middlewareLogResponses = (
+    req: Request,
+    res: Response,
+    next: NextFunction,
+) => {
     res.on("finish", () => {
         console.log(` ${req.method} ${req.url} - Status: ${res.statusCode}`);
     });
     next();
-}
+};
 
 app.use(express.json());
 app.use(middlewareLogResponses);
@@ -37,7 +43,7 @@ app.get("/", (req: Request, res: Response) => {
 app.get("/api/series", handlerGetAllSeries);
 app.get("/api/characters", handlerGetAllCharacters);
 app.get("/api/series/:seriesId", handlerGetSeries);
-app.get("/api/series/:seriesId/characters", handlerGetCharactersForSeries)
+app.get("/api/series/:seriesId/characters", handlerGetCharactersForSeries);
 app.get("/api/characters/:id", handlerGetCharacter);
 
 // These must stay after all the routes.
