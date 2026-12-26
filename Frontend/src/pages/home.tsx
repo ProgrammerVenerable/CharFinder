@@ -1,18 +1,11 @@
-import { useEffect, useState } from "react";
 import type { Characters, Series } from "../data.js";
 import { SeriesList } from "../components/series.js";
 import { SearchCard } from "../components/search_card.js";
 import { CharacterList } from "../components/characters.js";
-import { ErrorCard, LoadingCards } from "../components/status.js";
+import { LoadingCards } from "../components/status.js";
+import { useApi } from "../api.js";
+import { ErrorPage } from "./error.js";
 
-
-async function getJson<T>(url: string): Promise<T> {
-  const res = await fetch(url);
-  if (!res.ok) {
-    throw new Error(`Request failed: ${res.status}`);
-  }
-  return res.json();
-}
 
 export function HomePage({
   searchText,
@@ -21,30 +14,13 @@ export function HomePage({
   searchText: string;
   setSearchText: (text: string) => void;
 }) {
-  const [series, setSeries] = useState<Series[]>([]);
-  const [characters, setCharacters] = useState<Characters[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+  const series = useApi<Series[]>("/api/series");
+  const characters = useApi<Characters[]>("/api/characters");
 
-  useEffect(() => {
-    async function load() {
-      try {
-        const [seriesData, charactersData] = await Promise.all([
-          getJson<Series[]>("/api/series"),
-          getJson<Characters[]>("/api/characters"),
-        ]);
-        setSeries(seriesData);
-        setCharacters(charactersData);
-      } catch {
-        setError(true);
-      } finally {
-        setLoading(false);
-      }
-    }
-    load();
-  }, []); // [] = run once, when the page opens
+  const error = series.error ?? characters.error;
+  if (error) return <ErrorPage error={error} />;
 
-  if (loading) {
+  if (!series.data || !characters.data) {
     return (
       <>
         <SearchCard value={searchText} onSearchChange={setSearchText} />
@@ -52,19 +28,18 @@ export function HomePage({
       </>
     );
   }
-  if (error) return <ErrorCard />;
 
   return (
     <>
       <SearchCard value={searchText} onSearchChange={setSearchText} />
       <div className="space-y-10">
         <SeriesList
-          series={series}
+          series={series.data}
           searchText={searchText}
         />
         {searchText.trim().length > 0 && (
           <CharacterList
-            characters={characters}
+            characters={characters.data}
             searchText={searchText}
           />
         )}

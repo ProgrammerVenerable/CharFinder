@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 import type { Characters,   } from "../data.js";
-import { findSeriesName, SERIES } from "../data.js";
 
 
 function CharacterCard({
@@ -65,7 +64,7 @@ export function CharacterList({
             <CharacterCard
               c={c}
               seriesName={
-                showSeriesName ? findSeriesName(SERIES, c.seriesId) : undefined
+                showSeriesName ? c.seriesTitle : undefined
               }
               key={c.id}
               showAppearanceChapter={showAppearanceChapter}

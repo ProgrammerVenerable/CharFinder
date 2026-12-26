@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 // Grey placeholder cards in the same grid as the real ones,
 // so the page doesn't jump when the data arrives.
 export function LoadingCards({ count = 5 }: { count?: number }) {
@@ -22,24 +24,30 @@ export function LoadingCards({ count = 5 }: { count?: number }) {
 }
 
 export function ErrorCard({
-  message = "We couldn't load this page. Check your connection and try again.",
+  code,
+  title,
+  message,
+  action,
 }: {
-  message?: string;
+  code?: number;
+  title: string;
+  message: string;
+  action: ReactNode;
 }) {
   return (
     <div role="alert" className="mx-auto max-w-xl py-12">
       <div className="card bg-base-100 bg-linear-to-br from-error/5 to-error/15">
         <div className="card-body items-center px-6 py-12 text-center">
-          <h1 className="text-2xl font-bold tracking-tight md:text-3xl">
-            Something went wrong
+          {code !== undefined && (
+            <p className="text-7xl font-bold tracking-tight text-error md:text-8xl">
+              {code}
+            </p>
+          )}
+          <h1 className="mt-2 text-2xl font-bold tracking-tight md:text-3xl">
+            {title}
           </h1>
-          <p className="mt-2 max-w-md text-base text-base-content/70">{message}</p>
-          <button
-            className="btn btn-primary mt-6"
-            onClick={() => window.location.reload()}
-          >
-            Try again
-          </button>
+          <p className="my-4 max-w-md text-base text-base-content/70">{message}</p>
+          {action}
         </div>
       </div>
     </div>

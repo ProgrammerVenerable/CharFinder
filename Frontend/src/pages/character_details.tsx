@@ -1,9 +1,10 @@
 import type { Characters, Relationship } from "../data.js";
 import type { ReactNode } from "react";
 import { useEffect } from "react";
-import { findCharacter, findSeriesName, SERIES } from "../data.js";
 import { Link, useNavigate, useParams } from "react-router";
-import NotFoundPage from "./not_found.js";
+import { useApi } from "../api.js";
+import { ErrorPage } from "./error.js";
+import { LoadingCards } from "../components/status.js";
 
 
 // One small "label + value" block used in the details grid.
@@ -53,13 +54,12 @@ function RelationshipList({
   );
 }
 
-export function CharacterDetailPage({
-  characters,
-}: {
-  characters: Characters[];
-}) {
+export function CharacterDetailPage() {
   const navigate = useNavigate();
   const { characterId } = useParams();
+  const { data: character, error } = useApi<Characters>(
+    `/api/characters/${encodeURIComponent(characterId ?? "")}`,
+  );
 
   // Hooks first, before any early return.
   // Start at the top of the page whenever a different character is shown.
@@ -67,21 +67,27 @@ export function CharacterDetailPage({
     window.scrollTo(0, 0);
   }, [characterId]);
 
-  // URL params are always strings. A missing or non-numeric id becomes NaN,
-  // which matches nothing, so it falls through to the not-found page.
-  const character = findCharacter(characters, Number(characterId));
+  if (error) return <ErrorPage error={error} />;
+
   if (!character) {
-    return (<NotFoundPage message="We couldn't find that character"/>);
+    return (
+      <div className="mx-auto max-w-5xl">
+      <button className="back-button btn btn-sm mb-4 border-base-300 bg-base-100 hover:bg-base-300" onClick={() => navigate(-1)} >
+        ← Back
+      </button>
+      <LoadingCards />
+      </div>
+    )
   }
 
-  const seriesName = findSeriesName(SERIES, character.seriesId);
+  const seriesName = character.seriesTitle;
   const aliases = character.aliases ?? [];
   const organisations = character.organisation ?? [];
   const relationships = character.relationships ?? [];
 
   return (
-    <div className="mx-auto max-w-5xl back-button">
-      <button className="btn btn-sm mb-4 border-base-300 bg-base-100 hover:bg-base-300" onClick={() => navigate(-1)} >
+    <div className="mx-auto max-w-5xl">
+      <button className="back-button btn btn-sm mb-4 border-base-300 bg-base-100 hover:bg-base-300" onClick={() => navigate(-1)} >
         ← Back
       </button>
 

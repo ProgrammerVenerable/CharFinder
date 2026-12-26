@@ -19,6 +19,7 @@ export type Relationship = {
 export type Characters = {
     id: number;
     seriesId: number;
+    seriesTitle: string
     name: string;
     aliases?: string[];
     imageUrl: string | null;
@@ -40,6 +41,7 @@ const series1: Series = {
 const char1: Characters = {
     id: 1,
     seriesId: series1.id,
+    seriesTitle: "Pick Up a Grimoire, Become a Mage",
     name: "Kim Yohan",
     imageUrl: "https://placehold.co/200x300",
     role: "main",
@@ -51,6 +53,7 @@ const char1: Characters = {
 const char2: Characters = {
     id: 2,
     seriesId: series1.id,
+    seriesTitle: "Pick Up a Grimoire, Become a Mage",
     name: "Grizzly",
     imageUrl: "https://placehold.co/200x300",
     role: "main",
@@ -63,6 +66,7 @@ const char2: Characters = {
 const char3: Characters = {
     id: 3,
     seriesId: series1.id,
+    seriesTitle: "Pick Up a Grimoire, Become a Mage",
     name: "Shin Sion",
     imageUrl: "https://placehold.co/200x300",
     role: "main",
@@ -80,6 +84,7 @@ const series2: Series = {
 const char4: Characters = {
     id: 4,
     seriesId: series2.id,
+    seriesTitle: "The Tale of Cultivation and Demon Extermination",
     name: "Mongryeon",
     imageUrl: "https://placehold.co/200x300",
     role: "main",
@@ -95,6 +100,7 @@ const char5: Characters = {
     id: 5,
     seriesId: series2.id,
     name: "Yise",
+    seriesTitle: "The Tale of Cultivation and Demon Extermination",
     imageUrl: "https://placehold.co/200x300",
     role: "main",
     summary: "Main protaginist, deeply hates demons and could rival luffy in eating",
@@ -107,6 +113,7 @@ const char5: Characters = {
 const char6: Characters = {
     id: 6,
     seriesId: series2.id,
+    seriesTitle: "The Tale of Cultivation and Demon Extermination",
     name: "Gong-Ah",
     imageUrl: "https://placehold.co/200x300",
     role: "supporting",

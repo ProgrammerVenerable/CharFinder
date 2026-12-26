@@ -52,7 +52,7 @@ export async function handlerGetCharacter(req: Request, res: Response) {
     const character = await getCharacter(parsedId);
 
     if (!character) {
-        return res.status(404).json({ error: "character not found" })
+        return res.status(404).json({ error: "Character not found" })
     }
 
     res.status(200).json(character);

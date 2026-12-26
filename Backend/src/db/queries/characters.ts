@@ -22,6 +22,7 @@ export async function getAllCharacters(page: number, pageSize: number) {
             characterId: relationships.characterId,
             relatedCharacterId: relationships.relatedCharacterId,
             relatedName: characters.name,
+            relatedImageUrl: characters.imageUrl,
             type: relationships.type,
         })
         .from(relationships)
@@ -57,6 +58,7 @@ export async function getCharactersForSeries(id: number) {
             characterId: relationships.characterId,
             relatedCharacterId: relationships.relatedCharacterId,
             relatedName: characters.name,
+            relatedImageUrl: characters.imageUrl,
             type: relationships.type,
         })
         .from(relationships)

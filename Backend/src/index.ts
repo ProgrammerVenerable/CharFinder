@@ -2,6 +2,7 @@ import express from "express";
 import type { Express, Request, Response, NextFunction } from "express";
 import { handlerGetAllSeries, handlerGetSeries } from "./api/series.js";
 import { handlerGetAllCharacters, handlerGetCharacter, handlerGetCharactersForSeries } from "./api/characters.js";
+import { errorHandler, handlerApiNotFound } from "./api/errors.js";
 import postgres from "postgres";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import { drizzle } from "drizzle-orm/postgres-js";
@@ -38,6 +39,10 @@ app.get("/api/characters", handlerGetAllCharacters);
 app.get("/api/series/:seriesId", handlerGetSeries);
 app.get("/api/series/:seriesId/characters", handlerGetCharactersForSeries)
 app.get("/api/characters/:id", handlerGetCharacter);
+
+// These must stay after all the routes.
+app.use("/api", handlerApiNotFound);
+app.use(errorHandler);
 
 app.listen(port, () => {
     console.log(`App listening on port ${port}`);
