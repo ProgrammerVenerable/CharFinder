@@ -5,7 +5,7 @@ export const series = pgTable("series", {
     id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
     title: text("title").notNull(),
     alternativeTitles: text("alternative_titles").array().notNull().default([]),
-    // TODO add cover Image URL
+    coverImageUrl: text("cover_image_url")
 });
 
 export const characters = pgTable(
@@ -22,7 +22,7 @@ export const characters = pgTable(
         firstAppearanceChapter: integer("first_appearance_chapter").notNull(),
         organisation: text("organisation").array().notNull().default([]),
         race: text("race"),
-        // TODO image url
+        imageUrl: text("image_url")
     },
     (t) => [index("characters_series_id_idx").on(t.seriesId)],
 );

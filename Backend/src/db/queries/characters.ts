@@ -86,6 +86,7 @@ export async function getCharacter(id: number) {
                 characterId: relationships.characterId,
                 relatedCharacterId: relationships.relatedCharacterId,
                 relatedName: characters.name,
+                relatedImageUrl: characters.imageUrl,
                 type: relationships.type,
             })
             .from(relationships)

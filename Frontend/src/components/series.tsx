@@ -14,7 +14,7 @@ function SeriesCard({
     >
       <figure className="overflow-hidden">
         <img
-          src={s.coverImageUrl}
+          src={s.coverImageUrl  ?? "https://placehold.co/200x300"}
           alt={s.title}
           className="aspect-3/4 w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
         />

@@ -3,7 +3,7 @@ export type Role = "main" | "supporting" | "antagonist" | "minor" | "love intere
 export type Series = {
     id: number;
     title: string;
-    coverImageUrl: string;
+    coverImageUrl: string | null;
     alternativeTitles: string[];
 }
 
@@ -12,6 +12,7 @@ export type Relationship = {
     characterId: number;
     relatedCharacterId: number;
     relatedName: string;
+    relatedImageUrl: string | null;
     type: string;
 };
 
@@ -20,7 +21,7 @@ export type Characters = {
     seriesId: number;
     name: string;
     aliases?: string[];
-    imageUrl: string;
+    imageUrl: string | null;
     role: Role;
     summary: string;
     firstAppearanceChapter: number;
@@ -44,7 +45,7 @@ const char1: Characters = {
     role: "main",
     summary: "Main Protaganist, broke college student",
     firstAppearanceChapter: 1,
-    relationships: [{ characterId: 1, relatedCharacterId: 2, relatedName: "Grizzly", type: "familiar" }]
+    relationships: [{ characterId: 1, relatedCharacterId: 2, relatedName: "Grizzly", type: "familiar", relatedImageUrl: null }]
 }
 
 const char2: Characters = {
@@ -56,7 +57,7 @@ const char2: Characters = {
     aliases: ["Invisible vampire"],
     summary: "The creature that comes out of the Mysteries Of Insects Grimoire. Loves meat and milk",
     firstAppearanceChapter: 1,
-    relationships: [{ characterId: 2, relatedCharacterId: 1, relatedName: "Kim Yohan", type: "master" }]
+    relationships: [{ characterId: 2, relatedCharacterId: 1, relatedName: "Kim Yohan", type: "master", relatedImageUrl: null }]
 }
 
 const char3: Characters = {
@@ -87,7 +88,7 @@ const char4: Characters = {
     race: "Dokkaebis",
     firstAppearanceChapter: 1,
     organisation: ["Gwisu Temple"],
-    relationships: [{ characterId: 4, relatedCharacterId: 5, relatedName: "Yise", type: "disciple" }]
+    relationships: [{ characterId: 4, relatedCharacterId: 5, relatedName: "Yise", type: "disciple", relatedImageUrl: null }]
 }
 
 const char5: Characters = {
@@ -100,7 +101,7 @@ const char5: Characters = {
     race: "Dokkaebis",
     firstAppearanceChapter: 1,
     organisation: ["Gwisu Temple"],
-    relationships: [{ characterId: 5, relatedCharacterId: 4, relatedName: "Mongryeon", type: "master" }]
+    relationships: [{ characterId: 5, relatedCharacterId: 4, relatedName: "Mongryeon", type: "master", relatedImageUrl: null }]
 }
 
 const char6: Characters = {

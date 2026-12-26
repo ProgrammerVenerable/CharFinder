@@ -16,7 +16,7 @@ function CharacterCard({
     <Link to={`/characters/${c.id}`} className="group card overflow-hidden bg-base-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
       <figure className="overflow-hidden">
         <img
-          src={c.imageUrl}
+          src={c.imageUrl  ?? "https://placehold.co/200x300"}
           alt={c.name}
           className="aspect-3/4 w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
         />
