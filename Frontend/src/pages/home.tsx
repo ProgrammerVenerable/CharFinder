@@ -1,4 +1,4 @@
-import type { Characters, Series } from "../data.js";
+import type { Characters, Series, DataResult } from "../data.js";
 import { SeriesList } from "../components/series.js";
 import { SearchCard } from "../components/search_card.js";
 import { CharacterList } from "../components/characters.js";
@@ -14,7 +14,7 @@ export function HomePage({
   searchText: string;
   setSearchText: (text: string) => void;
 }) {
-  const series = useApi<Series[]>("/api/series");
+  const series = useApi<DataResult<Series>>("/api/series");
   const characters = useApi<Characters[]>("/api/characters");
 
   const error = series.error ?? characters.error;
@@ -34,7 +34,7 @@ export function HomePage({
       <SearchCard value={searchText} onSearchChange={setSearchText} />
       <div className="space-y-10">
         <SeriesList
-          series={series.data}
+          series={series.data.items}
           searchText={searchText}
         />
         {searchText.trim().length > 0 && (
