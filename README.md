@@ -2,50 +2,91 @@
 
 CharFinder is a web app for looking up characters from manhwa and manhua series. Forgot who someone is, or want a quick refresher before the next chapter? Search by name or alias and see their role, relationships and a short summary.
 
-For now it covers series from Asura Scans only.
+![CharFinder home page](Frontend/docs/screenshot.jpg)
 
+## Goal
 
-![CharFinder home page](docs/screenshot.jpg)
+To make CharFinder a catalogue that readers build together. Signed-in users will add series and characters, and each submission will be reviewed before it appears publicly.
 
-
-**Live demo:** _coming soon_
+When adding a series, a user will type its title and pick the right match, with its cover, from a third-party API. The title and any available alternative titles will be filled in automatically, so contributors can focus on character images and details.
 
 ## Features
 
-- **One search box for everything.** Search series and characters from the home page. Alternative titles and a character's other names count as matches too.
-- **Browse by series.** Click a series to see only its characters, and search within that series. Each card shows the chapter where the character first appears.
-- **Character details.** See a character's role, race, organization or sect, relationships, aliases and a short summary. Only the main details are shown, not everything about a character.
-- **Follow the relationships.** Click a related character to jump straight to their page.
+- Search series and characters, including alternative titles and aliases
+- Browse all series or all characters, page by page
+- Open a series and search within its characters
+- View a character's role, race, organisation, relationships, first appearance and summary
+- Follow relationships from one character to another
+
+## Roadmap
+
+- [x] Backend API with a PostgreSQL database
+- [x] Connect the React frontend to the API
+- [ ] User accounts
+- [ ] User submissions for series and characters
+- [ ] Review and approval of submissions
+- [ ] Series lookup through a third-party API
+- [ ] Image uploads with Cloudflare R2
 
 ## Tech stack
 
-React, TypeScript, Tailwind CSS, daisyUI
+- **Frontend:** React, TypeScript, Vite, React Router, Tailwind CSS, daisyUI
+- **Backend:** Node.js, Express, TypeScript, Drizzle ORM, PostgreSQL
 
 ## Getting started
 
-You need [Node.js](https://nodejs.org) and npm installed.
+You need [Node.js](https://nodejs.org) (the version in `Backend/.nvmrc`), npm and a running PostgreSQL server.
+
+### 1. Clone
 
 ```bash
-git clone https://github.com/ProgrammerVenerable/CharFinder/
-cd charfinder
+git clone -b with_backend https://github.com/ProgrammerVenerable/CharFinder.git
+cd CharFinder
+```
+
+### 2. Create the database
+
+```bash
+createdb charfinder
+```
+
+### 3. Start the backend
+
+```bash
+cd Backend
+npm install
+cp .env.example .env   # then edit .env
+npm run dev
+```
+
+Database migrations run automatically when the server starts. `npm run dev` does not watch for changes, so restart it after editing the code.
+
+### 4. Start the frontend
+
+In a second terminal, from the project root:
+
+```bash
+cd Frontend
 npm install
 npm run dev
 ```
 
-Then open the address printed in the terminal.
+Open the address printed in the terminal. In development, Vite forwards `/api` requests to `http://localhost:3000`.
 
-## Data
+A new database is empty, so no series or characters appear until you add some.
 
-There is no backend yet. The series and characters are stored in a data file inside the project. Each character has a name, aliases, role, race, organization, relationships, the chapter of their first appearance and a short summary.
+## API
 
-## Status and roadmap
+| Method | Route | Returns |
+|---|---|---|
+| GET | `/api/series` | A page of series |
+| GET | `/api/series/:id` | One series |
+| GET | `/api/series/:id/characters` | A page of that series' characters |
+| GET | `/api/characters` | A page of characters |
+| GET | `/api/characters/:id` | One character with relationships |
 
-CharFinder is an early version.
-
-- [ ] Add series from more sources
-- [ ] Move the data into an API with hosted images
-- [✅] Improve the styling
+List routes accept `?page=` and `?search=` (up to 100 characters) and return 20 results per page as `{ items, page, pageSize, total }`.
 
 ## Disclaimer
 
-CharFinder is a fan-made project and is not affiliated with Asura Scans or the creators of the series it lists. Series titles, characters and artwork belong to their respective owners.
+CharFinder is a fan-made project and is not affiliated with the creators or publishers of the series it lists. Series titles, characters and artwork belong to their respective owners.

@@ -1,0 +1,1 @@
+ALTER TABLE "characters" ALTER COLUMN "role" DROP NOT NULL;

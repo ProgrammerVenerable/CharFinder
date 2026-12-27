@@ -1,0 +1,44 @@
+export type Role =
+  | "main"
+  | "supporting"
+  | "antagonist"
+  | "minor"
+  | "love interest";
+
+export type Series = {
+  id: number;
+  title: string;
+  coverImageUrl: string | null;
+  alternativeTitles: string[];
+};
+
+// Same shape the API returns: relatedCharacterId is the *other* character.
+export type Relationship = {
+  characterId: number;
+  relatedCharacterId: number;
+  relatedName: string;
+  relatedImageUrl: string | null;
+  type: string;
+};
+
+export type Characters = {
+  id: number;
+  seriesId: number;
+  seriesTitle: string;
+  name: string;
+  aliases?: string[];
+  imageUrl: string | null;
+  role: Role;
+  summary: string;
+  firstAppearanceChapter: number;
+  organisation?: string[];
+  race?: string;
+  relationships?: Relationship[];
+};
+
+export type DataResult<T> = {
+  items: T[];
+  page: number;
+  pageSize: number;
+  total: number;
+};
