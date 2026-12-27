@@ -1,6 +1,6 @@
 import { eq, getTableColumns, inArray, asc, ilike, or, sql, and } from "drizzle-orm";
 import { db } from "../index.js";
-import { toSearchPattern } from "../search.js";
+import { startsWithFirst, toSearchPattern } from "../search.js";
 import { characters, relationships, series } from "../schema.js";
 import { getSeries } from "./series.js";
 
@@ -46,7 +46,7 @@ export async function getAllCharacters(page: number, pageSize: number, search:st
         .from(characters)
         .where(where)
         .innerJoin(series, eq(characters.seriesId, series.id))
-        .orderBy(asc(characters.name), asc(characters.id)) // keeps pages consistent
+        .orderBy(startsWithFirst(characters.name, search), asc(characters.name), asc(characters.id)) // keeps pages consistent
         .limit(pageSize)
         .offset((page - 1) * pageSize),
         db.$count(characters, where),
@@ -80,7 +80,7 @@ export async function getCharactersForSeries(id: number, page: number, pageSize:
         .from(characters)
         .innerJoin(series, eq(characters.seriesId, series.id))
         .where(where)
-        .orderBy(asc(characters.name), asc(characters.id))
+        .orderBy(startsWithFirst(characters.name, search), asc(characters.name), asc(characters.id))
         .limit(pageSize)
         .offset((page - 1) * pageSize),
         db.$count(characters, where)
