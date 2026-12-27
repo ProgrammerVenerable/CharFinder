@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import type { Characters, Series, DataResult } from "../types.js";
 import { SeriesList } from "../components/series.js";
 import { SearchCard } from "../components/search_card.js";
@@ -47,9 +48,12 @@ export function HomePage({
     <>
       <SearchCard value={searchText} onSearchChange={setSearchText} />
       <SearchResults updating={updating}>
-        <SeriesList
-          series={series.data.items}
-        />
+        <div>
+          <SeriesList series={series.data.items} />
+          <Link to="/series" className="link-hover link mt-4 inline-block text-secondary">
+            Browse all series →
+          </Link>
+        </div>
         {showCharacters && (
           <CharacterList
             characters={characters.data.items}
