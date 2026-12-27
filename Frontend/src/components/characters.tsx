@@ -37,30 +37,19 @@ function CharacterCard({
 
 export function CharacterList({
   characters,
-  searchText,
   showSeriesName = true,
   showAppearanceChapter = false,
 }: {
   characters: Characters[];
-  searchText: string;
   showSeriesName?: boolean;
   showAppearanceChapter?: boolean;
 }) {
-  const text = searchText.toLowerCase().trim();
-  const matches = text
-    ? characters.filter(
-        (c) =>
-          c.name.toLowerCase().includes(text) ||
-          c.aliases?.some((n) => n.toLowerCase().includes(text)),
-      )
-    : characters;
-
   return (
     <section>
       <h2 className="text-2xl font-semibold">Characters</h2>
-      {matches.length > 0 ? (
+      {characters.length > 0 ? (
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
-          {matches.map((c) => (
+          {characters.map((c) => (
             <CharacterCard
               c={c}
               seriesName={

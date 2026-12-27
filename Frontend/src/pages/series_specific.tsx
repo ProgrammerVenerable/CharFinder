@@ -4,17 +4,12 @@ import { CharacterList } from "../components/characters";
 import { Link, useParams, useSearchParams } from "react-router";
 import { useApi } from "../api.js";
 import { ErrorPage } from "./error.js";
-import { LoadingCards } from "../components/status.js";
+import { LoadingCards, SearchResults } from "../components/status.js";
+import { useDebouncedValue } from "../use_debounced_value.js";
 
 export function SeriesSpecificPage() {
   const { seriesId } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
-  const seriesData = useApi<Series>(
-    `/api/series/${encodeURIComponent(seriesId ?? "")}`,
-  );
-  const characterData = useApi<DataResult<Characters>>(
-    `/api/series/${encodeURIComponent(seriesId ?? "")}/characters`,
-  );
 
   // Read the search text from the URL (?q=...)
   const searchText = searchParams.get("q") ?? "";
@@ -35,6 +30,19 @@ export function SeriesSpecificPage() {
     );
   }
 
+
+  const searchedText = useDebouncedValue(searchText.trim());
+  const query = `?search=${encodeURIComponent(searchedText)}`;
+  const seriesData = useApi<Series>(
+    `/api/series/${encodeURIComponent(seriesId ?? "")}`,
+  );
+  const characterData = useApi<DataResult<Characters>>(
+    `/api/series/${encodeURIComponent(seriesId ?? "")}/characters${query}`,
+    { keepPrevious: true },
+  );
+  // True from the first keystroke until the new list has arrived.
+  const updating =
+    searchText.trim() !== searchedText || characterData.loading;
   const errorForCharacters = characterData.error;
   const errorForSeries = seriesData.error;
   const { data: series } = seriesData;
@@ -63,12 +71,13 @@ export function SeriesSpecificPage() {
         </h1>
       )}
       {series && seriesCharacters ? (
-        <CharacterList
-          characters={seriesCharacters.items}
-          searchText={searchText}
-          showSeriesName={false}
-          showAppearanceChapter={true}
-        />
+        <SearchResults updating={updating}>
+          <CharacterList
+            characters={seriesCharacters.items}
+            showSeriesName={false}
+            showAppearanceChapter={true}
+          />
+        </SearchResults>
       ) : (
         <LoadingCards />
       )}

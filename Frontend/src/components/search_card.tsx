@@ -28,6 +28,7 @@ function SearchBar({ value, onSearchChange }: SearchBarProps) {
         type="search"
         required
         placeholder="Search"
+        maxLength={100} // the backend rejects longer searches
         value={value}
         onChange={(e) => onSearchChange(e.target.value)}
       />

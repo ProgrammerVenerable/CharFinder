@@ -47,7 +47,9 @@ export async function getJson<T>(url: string): Promise<T> {
 type Result<T> = { url: string; data?: T; error?: unknown };
 
 // Fetches url when the component opens, and again whenever url changes.
-export function useApi<T>(url: string) {
+// With keepPrevious, the old data stays available while the next url loads.
+// Only use it for lists: a detail page would show the wrong item for a moment.
+export function useApi<T>(url: string, { keepPrevious = false } = {}) {
   const [result, setResult] = useState<Result<T> | null>(null);
 
   useEffect(() => {
@@ -65,8 +67,13 @@ export function useApi<T>(url: string) {
     };
   }, [url]);
 
-  // A result for a previous url doesn't count: we're still loading this one.
-  const current = result?.url === url ? result : null;
-  // Both are undefined while loading.
-  return { data: current?.data, error: current?.error };
+  const loading = result?.url !== url;
+  // A result for a previous url doesn't count, unless we were asked to keep it.
+  const shown = loading && !keepPrevious ? null : result;
+  return {
+    data: shown?.data,
+    dataUrl: shown?.url, // the url that data came from
+    error: loading ? undefined : result.error,
+    loading,
+  };
 }

@@ -6,6 +6,7 @@ import { NavBar } from "./components/nav_bar.js";
 import { Routes, Route, useLocation } from "react-router";
 import { SeriesSpecificPage } from "./pages/series_specific.js";
 import NotFoundPage from "./pages/not_found.js";
+import { SeriesPage } from "./pages/series.js";
 
 export default function App() {
   const [homeSearchText, setHomeSearchText] = useState("");
@@ -24,6 +25,12 @@ export default function App() {
                 searchText={homeSearchText}
                 setSearchText={setHomeSearchText}
               />
+            }
+          />
+          <Route
+            path="/series"
+            element={
+              <SeriesPage />
             }
           />
 

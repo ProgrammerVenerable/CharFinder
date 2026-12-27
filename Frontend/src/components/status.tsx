@@ -23,6 +23,24 @@ export function LoadingCards({ count = 5 }: { count?: number }) {
   );
 }
 
+// Wraps search results and greys them out while newer ones are on the way.
+export function SearchResults({
+  updating,
+  children,
+}: {
+  updating: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div
+      aria-busy={updating}
+      className={`space-y-10 transition-opacity duration-200 ${updating ? "opacity-40" : ""}`}
+    >
+      {children}
+    </div>
+  );
+}
+
 export function ErrorCard({
   code,
   title,

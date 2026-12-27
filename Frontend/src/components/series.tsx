@@ -28,27 +28,17 @@ function SeriesCard({
 
 export function SeriesList({
   series,
-  searchText,
 }: {
   series: Series[];
-  searchText: string;
 }) {
-  const text = searchText.toLowerCase().trim();
-  const matches = text
-    ? series.filter(
-        (s) =>
-          s.title.toLowerCase().includes(text) ||
-          s.alternativeTitles.some((t) => t.toLowerCase().includes(text)),
-      )
-    : series;
 
   return (
     <section>
       <h2 className="text-2xl font-semibold">Series</h2>
 
-      {matches.length > 0 ? (
+      {series.length > 0 ? (
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
-          {matches.map((s) => (
+          {series.map((s) => (
             <SeriesCard s={s} key={s.id} />
           ))}
         </div>
