@@ -7,6 +7,7 @@ import { Routes, Route, useLocation } from "react-router";
 import { SeriesSpecificPage } from "./pages/series_specific.js";
 import NotFoundPage from "./pages/not_found.js";
 import { SeriesPage } from "./pages/series.js";
+import { CharactersPage } from "./pages/characters.js";
 
 export default function App() {
   const [homeSearchText, setHomeSearchText] = useState("");
@@ -31,6 +32,13 @@ export default function App() {
             path="/series"
             element={
               <SeriesPage />
+            }
+          />
+
+          <Route
+            path="/characters"
+            element={
+              <CharactersPage />
             }
           />
 
