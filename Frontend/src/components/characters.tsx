@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import type { Characters,   } from "../types.js";
+import type { Characters,   } from "../utils/types.js";
 
 
 function CharacterCard({

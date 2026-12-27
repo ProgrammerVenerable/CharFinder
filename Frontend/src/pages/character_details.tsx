@@ -1,8 +1,8 @@
-import type { Characters, Relationship } from "../types.js";
+import type { Characters, Relationship } from "../utils/types.js";
 import type { ReactNode } from "react";
 import { useEffect } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { useApi } from "../api.js";
+import { useApi } from "../utils/api.js";
 import { ErrorPage } from "./error.js";
 import { LoadingCards } from "../components/status.js";
 

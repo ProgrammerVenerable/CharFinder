@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ApiError, NetworkError } from "../api.js";
+import { ApiError, NetworkError } from "../utils/api.js";
 import { ErrorCard } from "../components/status.js";
 import NotFoundPage from "./not_found.js";
 

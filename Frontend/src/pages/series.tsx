@@ -1,12 +1,12 @@
 import { Link } from "react-router";
-import { useApi } from "../api";
-import { type Series, type DataResult } from "../types";
+import { useApi } from "../utils/api";
+import { type Series, type DataResult } from "../utils/types";
 import { ErrorPage } from "./error";
 import { SearchCard } from "../components/search_card";
 import { SeriesList } from "../components/series";
 import { LoadingCards, SearchResults } from "../components/status";
 import { Pagination } from "../components/pagination";
-import { useListSearch } from "../use_list_search";
+import { useListSearch } from "../utils/use_list_search";
 
 export function SeriesPage() {
   const { searchText, handleSearchChange, page, query, typing } =

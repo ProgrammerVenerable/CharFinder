@@ -1,12 +1,12 @@
-import { type Series, type Characters, type DataResult } from "../types.js";
+import { type Series, type Characters, type DataResult } from "../utils/types.js";
 import { SearchCard } from "../components/search_card";
 import { CharacterList } from "../components/characters";
 import { Link, useParams } from "react-router";
-import { useApi } from "../api.js";
+import { useApi } from "../utils/api.js";
 import { ErrorPage } from "./error.js";
 import { LoadingCards, SearchResults } from "../components/status.js";
 import { Pagination } from "../components/pagination.js";
-import { useListSearch } from "../use_list_search.js";
+import { useListSearch } from "../utils/use_list_search.js";
 
 export function SeriesSpecificPage() {
   const { seriesId } = useParams();

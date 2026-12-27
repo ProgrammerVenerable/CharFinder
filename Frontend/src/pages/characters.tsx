@@ -1,11 +1,11 @@
 import { Link } from "react-router";
-import { useApi } from "../api";
-import { type DataResult, type Characters } from "../types";
+import { useApi } from "../utils/api";
+import { type DataResult, type Characters } from "../utils/types";
 import { ErrorPage } from "./error";
 import { SearchCard } from "../components/search_card";
 import { LoadingCards, SearchResults } from "../components/status";
 import { Pagination } from "../components/pagination";
-import { useListSearch } from "../use_list_search";
+import { useListSearch } from "../utils/use_list_search";
 import { CharacterList } from "../components/characters";
 
 export function CharactersPage() {

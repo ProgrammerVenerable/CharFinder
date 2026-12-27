@@ -1,12 +1,12 @@
 import { Link } from "react-router";
-import type { Characters, Series, DataResult } from "../types.js";
+import type { Characters, Series, DataResult } from "../utils/types.js";
 import { SeriesList } from "../components/series.js";
 import { SearchCard } from "../components/search_card.js";
 import { CharacterList } from "../components/characters.js";
 import { LoadingCards, SearchResults } from "../components/status.js";
-import { useApi } from "../api.js";
+import { useApi } from "../utils/api.js";
 import { ErrorPage } from "./error.js";
-import { useDebouncedValue } from "../use_debounced_value.js";
+import { useDebouncedValue } from "../utils/use_debounced_value.js";
 
 // How many results of each type to show while searching.
 const PREVIEW_COUNT = 5;
