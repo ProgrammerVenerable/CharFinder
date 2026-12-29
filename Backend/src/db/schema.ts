@@ -1,11 +1,14 @@
-import { pgTable, integer, text, primaryKey, index, check } from "drizzle-orm/pg-core";
+import { pgTable, integer, text, primaryKey, index, check, pgEnum } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
+
+export const statusEnum = pgEnum("status", ["pending", "approved", "rejected"]);
 
 export const series = pgTable("series", {
     id: integer("id").primaryKey().generatedAlwaysAsIdentity(),
     title: text("title").notNull(),
     alternativeTitles: text("alternative_titles").array().notNull().default([]),
-    coverImageUrl: text("cover_image_url")
+    coverImageUrl: text("cover_image_url"),
+    status: statusEnum("status").notNull().default("pending")
 });
 
 export const characters = pgTable(
@@ -22,7 +25,8 @@ export const characters = pgTable(
         firstAppearanceChapter: integer("first_appearance_chapter").notNull(),
         organisation: text("organisation").array().notNull().default([]),
         race: text("race"),
-        imageUrl: text("image_url")
+        imageUrl: text("image_url"),
+        status: statusEnum("status").notNull().default("pending")
     },
     (t) => [index("characters_series_id_idx").on(t.seriesId)],
 );
