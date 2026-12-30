@@ -11,6 +11,7 @@ import postgres from "postgres";
 import { migrate } from "drizzle-orm/postgres-js/migrator";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { config } from "./config.js";
+import { handlerCreateUser } from "./api/users.js";
 
 const migrationClient = postgres(config.db.dbURL, { max: 1 });
 try {
@@ -45,6 +46,8 @@ app.get("/api/characters", handlerGetAllCharacters);
 app.get("/api/series/:id", handlerGetSeries);
 app.get("/api/series/:id/characters", handlerGetCharactersForSeries);
 app.get("/api/characters/:id", handlerGetCharacter);
+
+app.post("/api/auth/signup", handlerCreateUser);
 
 // These must stay after all the routes.
 app.use("/api", handlerApiNotFound);

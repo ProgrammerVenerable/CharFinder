@@ -1,0 +1,21 @@
+import { users } from "../schema.js";
+import { db } from "../index.js";
+import { eq } from "drizzle-orm";
+
+export type NewUser = typeof users.$inferInsert;
+
+export async function createUser(user: NewUser) {
+    const newUser = await db
+        .insert(users)
+        .values(user)
+        .onConflictDoNothing()
+        .returning({
+            id: users.id,
+            username: users.username,
+            email: users.email,
+            createdAt: users.createdAt,
+            updatedAt: users.updatedAt,
+        });
+
+    return newUser;
+}
