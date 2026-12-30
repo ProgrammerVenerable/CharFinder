@@ -28,9 +28,3 @@ export async function getUser(username: string) {
 
     return user;
 }
-
-// NOTE : MUST BE DELETED BEFORE DEPLOYING
-// ONLY FOR TESTING
-export async function deleteAllUsers() {
-    await db.delete(users);
-}

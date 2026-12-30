@@ -1,4 +1,4 @@
-import { createUser, deleteAllUsers, getUser } from "../db/queries/users.js";
+import { createUser, getUser } from "../db/queries/users.js";
 import { Request, Response } from "express";
 import { checkPasswordHash, hashPassword } from "../auth.js";
 import { BadRequestError, ConflictError, ForbiddenError, UnauthorizedError } from "./errors.js";
@@ -102,14 +102,4 @@ export async function handlerLoginUser(req: Request, res: Response) {
     });
 
     res.json({ id: user.id, username: user.username });
-}
-
-// DELETE BEFORE DEPLOYING
-export async function handlerResetUsers(req: Request, res: Response) {
-    if (config.api.deleteKey !== "H77u989Hghhv") {
-        throw new ForbiddenError("403 Forbidden");
-    }
-    await deleteAllUsers();
-    res.set("Content-type", "text/plain; charset=utf-8");
-    res.send("done");
 }

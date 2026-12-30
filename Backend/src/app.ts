@@ -7,7 +7,7 @@ import {
     handlerGetCharactersForSeries,
 } from "./api/characters.js";
 import { errorHandler, handlerApiNotFound } from "./api/errors.js";
-import { handlerCreateUser, handlerLoginUser, handlerResetUsers } from "./api/users.js";
+import { handlerCreateUser, handlerLoginUser } from "./api/users.js";
 
 // The app without starting it, so the tests can import it.
 export const app: Express = express();
@@ -38,7 +38,6 @@ app.get("/api/characters/:id", handlerGetCharacter);
 
 app.post("/api/auth/signup", handlerCreateUser);
 app.post("/api/auth/login", handlerLoginUser);
-app.post("/api/admin/reset", handlerResetUsers);
 
 // These must stay after all the routes.
 app.use("/api", handlerApiNotFound);
