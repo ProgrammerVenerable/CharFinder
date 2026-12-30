@@ -15,7 +15,6 @@ type Config = {
 
 type APIConfig = {
     port: number;
-    deleteKey: string;
 };
 
 type DBConfig = {
@@ -46,6 +45,5 @@ export const config: Config = {
     },
     api: {
         port: portFromEnv("PORT"),
-        deleteKey: envOrThrow("DELETE_KEY"),
     },
 };
