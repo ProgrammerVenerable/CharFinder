@@ -2,6 +2,7 @@ import express from "express";
 import type { Express, Request, Response, NextFunction } from "express";
 import { handlerAddNewSeries, handlerGetAllSeries, handlerGetSeries, handlerUserSeriesSubmissions } from "./api/series.js";
 import {
+    handlerAddNewCharacter,
     handlerGetAllCharacters,
     handlerGetCharacter,
     handlerGetCharactersForSeries,
@@ -37,10 +38,11 @@ app.get("/", (req: Request, res: Response) => {
 app.get("/api/series", handlerGetAllSeries);
 app.get("/api/characters", handlerGetAllCharacters);
 app.get("/api/series/:id", optionalAuth, handlerGetSeries);
-app.get("/api/series/:id/characters", handlerGetCharactersForSeries);
-app.get("/api/characters/:id", handlerGetCharacter);
+app.get("/api/series/:id/characters", optionalAuth, handlerGetCharactersForSeries);
+app.get("/api/characters/:id", optionalAuth, handlerGetCharacter);
 
 app.post("/api/series", requireAuth, handlerAddNewSeries);
+app.post("/api/series/:id/characters", requireAuth, handlerAddNewCharacter);
 
 app.post("/api/auth/signup", handlerCreateUser);
 app.post("/api/auth/login", handlerLoginUser);

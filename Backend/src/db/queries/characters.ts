@@ -8,11 +8,14 @@ import {
     sql,
     and,
     count,
+    ne,
 } from "drizzle-orm";
 import { db } from "../index.js";
 import { startsWithFirst, toSearchPattern } from "../search.js";
 import { characters, relationships, series } from "../schema.js";
 import { getSeries } from "./series.js";
+
+export type NewCharacter = typeof characters.$inferInsert;
 
 // Matches characters whose name or aliases contain the search text.
 // With no search, matches all characters.
@@ -107,18 +110,24 @@ export async function getCharactersForSeries(
     page: number,
     pageSize: number,
     search: string,
+    userId?: number,
 ) {
-    const foundSeries = await getSeries(id);
+    const foundSeries = await getSeries(id, userId);
 
     if (!foundSeries) {
         return undefined;
     }
-    const seriesApproved = eq(series.status, "approved");
+    const visible = userId
+        ? or(
+              eq(characters.status, "approved"),
+              eq(characters.submittedBy, userId),
+          )
+        : eq(characters.status, "approved");
+
     const where = and(
-        eq(characters.status, "approved"),
         eq(characters.seriesId, id),
+        visible,
         characterSearch(search),
-        seriesApproved,
     );
 
     const [seriesCharacters, [{ total }]] = await Promise.all([
@@ -158,7 +167,17 @@ export async function getCharactersForSeries(
     return { items, page, pageSize, total };
 }
 
-export async function getCharacter(id: number) {
+export async function getCharacter(id: number, userId?: number) {
+    const visible = userId
+        ? or(
+              eq(characters.submittedBy, userId), // your own, always
+              and(
+                  eq(characters.status, "approved"),
+                  ne(series.status, "rejected"),
+              ), // approved characters only and series that are not rejected
+          )
+        : and(eq(characters.status, "approved"), eq(series.status, "approved")); // for all (logged in or not) show only approved
+
     const [[character], characterRelationships] = await Promise.all([
         db
             .select({
@@ -167,13 +186,7 @@ export async function getCharacter(id: number) {
             })
             .from(characters)
             .innerJoin(series, eq(characters.seriesId, series.id))
-            .where(
-                and(
-                    eq(characters.id, id),
-                    eq(characters.status, "approved"),
-                    eq(series.status, "approved"),
-                ),
-            ),
+            .where(and(eq(characters.id, id), visible)),
         getRelationshipsFor([id]),
     ]);
 
@@ -230,4 +243,13 @@ export async function getCharactersForUser(
     }));
 
     return { items, page, pageSize, total };
+}
+
+export async function addCharacter(character: NewCharacter) {
+    const [newCharacter] = await db
+        .insert(characters)
+        .values(character)
+        .returning();
+
+    return newCharacter;
 }
