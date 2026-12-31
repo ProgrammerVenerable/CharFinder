@@ -37,3 +37,7 @@ export async function getUserFromToken(token: string) {
 
     return user;
 }
+
+export async function deleteSession(token: string) {
+    await db.delete(sessions).where(eq(sessions.tokenHash, hashToken(token)));
+}

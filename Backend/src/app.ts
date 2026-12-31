@@ -8,7 +8,7 @@ import {
     handlerUserCharacterSubmissions,
 } from "./api/characters.js";
 import { errorHandler, handlerApiNotFound } from "./api/errors.js";
-import { handlerCreateUser, handlerLoginUser } from "./api/users.js";
+import { handlerCreateUser, handlerGetMe, handlerLoginUser, handlerLogoutUser } from "./api/users.js";
 import cookieParser from "cookie-parser";
 import { requireAuth } from "./middleware.js";
 
@@ -42,6 +42,8 @@ app.get("/api/characters/:id", handlerGetCharacter);
 
 app.post("/api/auth/signup", handlerCreateUser);
 app.post("/api/auth/login", handlerLoginUser);
+app.post("/api/auth/logout", handlerLogoutUser);
+app.get("/api/auth/me", requireAuth, handlerGetMe);
 app.get("/api/auth/me/series", requireAuth, handlerUserSeriesSubmissions);
 app.get("/api/auth/me/characters", requireAuth, handlerUserCharacterSubmissions);
 

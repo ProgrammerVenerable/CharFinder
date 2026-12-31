@@ -2,7 +2,7 @@ import { createUser, getUser } from "../db/queries/users.js";
 import { Request, Response } from "express";
 import { checkPasswordHash, hashPassword } from "../auth.js";
 import { BadRequestError, ConflictError, UnauthorizedError } from "./errors.js";
-import { createSession } from "../db/queries/sessions.js";
+import { createSession, deleteSession } from "../db/queries/sessions.js";
 
 function parseCredentials(body: unknown) {
     if (typeof body !== "object" || body === null) {
@@ -101,4 +101,23 @@ export async function handlerLoginUser(req: Request, res: Response) {
     });
 
     res.json({ id: user.id, username: user.username });
+}
+
+export async function handlerLogoutUser(req: Request, res: Response) {
+    const token = req.cookies.session;
+    if (token) {
+        await deleteSession(token);
+    }
+
+    res.clearCookie("session", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path: "/",
+    });
+    res.status(204).end();
+}
+
+export function handlerGetMe(req: Request, res: Response) {
+    res.json(req.user);
 }
