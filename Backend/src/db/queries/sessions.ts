@@ -1,6 +1,7 @@
+import { and, eq, gt } from "drizzle-orm";
 import { hashToken } from "../../auth.js";
 import { db } from "../index.js";
-import { sessions } from "../schema.js";
+import { sessions, users } from "../schema.js";
 import { randomBytes } from "node:crypto";
 
 const SESSION_DURATION_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
@@ -15,5 +16,24 @@ export async function createSession(userId: number) {
         expiresAt,
     });
 
-    return { token, expiresAt }
+    return { token, expiresAt };
+}
+
+export async function getUserFromToken(token: string) {
+    const [ user ] = await db
+        .select({ id: users.id, username: users.username })
+        .from(sessions)
+        .innerJoin(users, eq(sessions.userId, users.id))
+        .where(
+            and(
+                eq(sessions.tokenHash, hashToken(token)),
+                gt(sessions.expiresAt, new Date()),
+            ),
+        );
+
+    if (!user) {
+        return undefined;
+    }
+
+    return user;
 }

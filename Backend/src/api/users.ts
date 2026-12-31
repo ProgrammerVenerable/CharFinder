@@ -1,9 +1,8 @@
 import { createUser, getUser } from "../db/queries/users.js";
 import { Request, Response } from "express";
 import { checkPasswordHash, hashPassword } from "../auth.js";
-import { BadRequestError, ConflictError, ForbiddenError, UnauthorizedError } from "./errors.js";
+import { BadRequestError, ConflictError, UnauthorizedError } from "./errors.js";
 import { createSession } from "../db/queries/sessions.js";
-import { config } from "../config.js";
 
 function parseCredentials(body: unknown) {
     if (typeof body !== "object" || body === null) {

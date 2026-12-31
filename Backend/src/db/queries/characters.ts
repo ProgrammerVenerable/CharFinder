@@ -15,18 +15,14 @@ import { characters, relationships, series } from "../schema.js";
 import { getSeries } from "./series.js";
 
 // Matches characters whose name or aliases contain the search text.
-// With no search, matches all approved characters.
+// With no search, matches all characters.
 function characterSearch(search: string) {
-    const approved = eq(characters.status, "approved");
-    if (!search) return approved;
+    if (!search) return undefined; // Drizzle ignores undefined conditions
 
     const pattern = toSearchPattern(search);
-    return and(
-        approved,
-        or(
-            ilike(characters.name, pattern),
-            sql`array_to_string(${characters.aliases}, ' | ') ILIKE ${pattern}`,
-        ),
+    return or(
+        ilike(characters.name, pattern),
+        sql`array_to_string(${characters.aliases}, ' | ') ILIKE ${pattern}`,
     );
 }
 
@@ -63,7 +59,11 @@ export async function getAllCharacters(
     search: string,
 ) {
     const seriesApproved = eq(series.status, "approved");
-    const where = and(characterSearch(search), seriesApproved);
+    const where = and(
+        eq(characters.status, "approved"),
+        characterSearch(search),
+        seriesApproved,
+    );
 
     const [pageCharacters, [{ total }]] = await Promise.all([
         db
@@ -115,6 +115,7 @@ export async function getCharactersForSeries(
     }
     const seriesApproved = eq(series.status, "approved");
     const where = and(
+        eq(characters.status, "approved"),
         eq(characters.seriesId, id),
         characterSearch(search),
         seriesApproved,
@@ -166,11 +167,12 @@ export async function getCharacter(id: number) {
             })
             .from(characters)
             .innerJoin(series, eq(characters.seriesId, series.id))
-            .where(and(
-                eq(characters.id, id), 
-                eq(characters.status, "approved"),
-                eq(series.status, "approved")
-            ),
+            .where(
+                and(
+                    eq(characters.id, id),
+                    eq(characters.status, "approved"),
+                    eq(series.status, "approved"),
+                ),
             ),
         getRelationshipsFor([id]),
     ]);
@@ -180,4 +182,52 @@ export async function getCharacter(id: number) {
     }
 
     return { ...character, relationships: characterRelationships };
+}
+
+export async function getCharactersForUser(
+    userId: number,
+    page: number,
+    pageSize: number,
+    search: string,
+) {
+    const where = and(
+        eq(characters.submittedBy, userId),
+        characterSearch(search),
+    );
+
+    const [seriesCharacters, [{ total }]] = await Promise.all([
+        db
+            .select({
+                ...getTableColumns(characters),
+                seriesTitle: series.title,
+            })
+            .from(characters)
+            .innerJoin(series, eq(characters.seriesId, series.id))
+            .where(where)
+            .orderBy(
+                startsWithFirst(characters.name, search),
+                asc(characters.name),
+                asc(characters.id),
+            )
+            .limit(pageSize)
+            .offset((page - 1) * pageSize),
+        db
+            .select({ total: count() })
+            .from(characters)
+            .innerJoin(series, eq(characters.seriesId, series.id))
+            .where(where),
+    ]);
+
+    const seriesRelationships = await getRelationshipsFor(
+        seriesCharacters.map((c) => c.id),
+    );
+
+    const items = seriesCharacters.map((character) => ({
+        ...character,
+        relationships: seriesRelationships.filter(
+            (r) => r.characterId === character.id,
+        ),
+    }));
+
+    return { items, page, pageSize, total };
 }

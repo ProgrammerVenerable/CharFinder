@@ -42,10 +42,44 @@ export async function getSeries(id: number) {
     const [foundSeries] = await db
         .select()
         .from(series)
-        .where(and(
-            eq(series.id, id), 
-            eq(series.status, "approved")
-        ));
+        .where(and(eq(series.id, id), eq(series.status, "approved")));
 
     return foundSeries;
+}
+
+export async function getSeriesOfUser(
+    userId: number,
+    page: number,
+    pageSize: number,
+    search: string,) {
+
+    const pattern = toSearchPattern(search);
+    
+    const where = and(
+        eq(series.submittedBy, userId),
+        search
+            ? or(
+                  ilike(series.title, pattern),
+                  sql`array_to_string(${series.alternativeTitles}, ' | ') ILIKE ${pattern}`,
+              )
+            : undefined,
+    );
+
+    const [ items, total ] = await Promise.all([
+        db
+        .select()
+        .from(series)
+        .where(where)
+        .orderBy(
+                startsWithFirst(series.title, search),
+                asc(series.title),
+                asc(series.id),
+            )
+            .limit(pageSize)
+            .offset((page - 1) * pageSize),
+        db.$count(series, where),
+
+    ]);
+    
+    return { items, page, pageSize, total };
 }
