@@ -1,6 +1,6 @@
 import express from "express";
 import type { Express, Request, Response, NextFunction } from "express";
-import { handlerGetAllSeries, handlerGetSeries, handlerUserSeriesSubmissions } from "./api/series.js";
+import { handlerAddNewSeries, handlerGetAllSeries, handlerGetSeries, handlerUserSeriesSubmissions } from "./api/series.js";
 import {
     handlerGetAllCharacters,
     handlerGetCharacter,
@@ -10,7 +10,7 @@ import {
 import { errorHandler, handlerApiNotFound } from "./api/errors.js";
 import { handlerCreateUser, handlerGetMe, handlerLoginUser, handlerLogoutUser } from "./api/users.js";
 import cookieParser from "cookie-parser";
-import { requireAuth } from "./middleware.js";
+import { optionalAuth, requireAuth } from "./middleware.js";
 
 // The app without starting it, so the tests can import it.
 export const app: Express = express();
@@ -36,9 +36,11 @@ app.get("/", (req: Request, res: Response) => {
 
 app.get("/api/series", handlerGetAllSeries);
 app.get("/api/characters", handlerGetAllCharacters);
-app.get("/api/series/:id", handlerGetSeries);
+app.get("/api/series/:id", optionalAuth, handlerGetSeries);
 app.get("/api/series/:id/characters", handlerGetCharactersForSeries);
 app.get("/api/characters/:id", handlerGetCharacter);
+
+app.post("/api/series", requireAuth, handlerAddNewSeries);
 
 app.post("/api/auth/signup", handlerCreateUser);
 app.post("/api/auth/login", handlerLoginUser);

@@ -25,3 +25,11 @@ export async function requireAuth(req: Request, res: Response, next: NextFunctio
     req.user = user;
     next();
 }
+
+export async function optionalAuth(req: Request, res: Response, next: NextFunction) {
+    const token = req.cookies.session;
+    if (token) {
+        req.user = await getUserFromToken(token); // undefined if expired
+    }
+    next();
+}

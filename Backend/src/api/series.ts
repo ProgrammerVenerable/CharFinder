@@ -1,6 +1,7 @@
 import { Request, Response } from "express";
-import { getAllSeries, getSeries, getSeriesOfUser } from "../db/queries/series.js";
+import { addSeries, getAllSeries, getSeries, getSeriesOfUser } from "../db/queries/series.js";
 import { parseListQuery, parseIdParam } from "./validate.js";
+import { BadRequestError } from "./errors.js";
 
 export async function handlerGetAllSeries(req: Request, res: Response) {
     const query = parseListQuery(req.query);
@@ -21,7 +22,7 @@ export async function handlerGetSeries(req: Request, res: Response) {
     }
     
     const parsedId = param.id
-    const series = await getSeries(parsedId);
+    const series = await getSeries(parsedId, req.user?.id);
 
     if (!series) {
         return res.status(404).json({ error: "Series not found" });
@@ -41,4 +42,32 @@ export async function handlerUserSeriesSubmissions(req: Request, res: Response) 
     const series = await getSeriesOfUser(user.id, query.page, 20, query.search);
 
     res.status(200).json(series);
+}
+
+function parseSeriesSubmission(body: unknown) {
+    if (typeof body !== "object" || body === null) {
+        throw new BadRequestError("Request body must be a JSON object");
+    }
+
+    const { title } = body as Record<string, unknown>;
+
+    if (typeof title !== "string" || !title.trim()) {
+        throw new BadRequestError("Please include a valid title");
+    }
+
+    if (title.trim().length > 300) {
+        throw new BadRequestError("Title must be 300 characters or less");
+    }
+
+    return { title: title.trim() };
+}
+
+export async function handlerAddNewSeries(req: Request, res: Response) {
+    const user = req.user!;
+    const { title } = parseSeriesSubmission(req.body);
+
+    const newSeries = await addSeries({ title, submittedBy: user.id });
+
+    res.status(201).json(newSeries);
+
 }
