@@ -1,5 +1,6 @@
 import { type Series, type Characters, type DataResult } from "../utils/types.js";
 import { SearchCard } from "../components/search_card";
+import { StatusBadge } from "../components/status_badge.js";
 import { CharacterList } from "../components/characters";
 import { Link, useParams } from "react-router";
 import { useApi } from "../utils/api.js";
@@ -44,9 +45,12 @@ export function SeriesSpecificPage() {
         target={series ? `character in "${series.title}"` : "character"}
       />
       {series && (
-        <h1 className="mb-6 text-3xl font-bold tracking-tight sm:text-4xl">
-          {series.title}
-        </h1>
+        <div className="mb-6 flex flex-wrap items-center gap-3">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            {series.title}
+          </h1>
+          <StatusBadge status={series.status} />
+        </div>
       )}
       {series && seriesCharacters ? (
         <SearchResults updating={updating}>

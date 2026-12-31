@@ -1,15 +1,18 @@
 import { Link } from "react-router";
-import type { Characters,   } from "../utils/types.js";
+import type { Characters } from "../utils/types.js";
+import { StatusBadge } from "./status_badge.js";
 
 
-function CharacterCard({
+export function CharacterCard({
   c,
   seriesName,
   showAppearanceChapter = false,
+  showApproved = false,
 }: {
   c: Characters;
   seriesName?: string;
   showAppearanceChapter?: boolean;
+  showApproved?: boolean;
 }) {
   return (
     <Link to={`/characters/${c.id}`} className="group card overflow-hidden bg-base-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary">
@@ -20,6 +23,11 @@ function CharacterCard({
           className="aspect-3/4 w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
         />
       </figure>
+      <StatusBadge
+        status={c.status}
+        showApproved={showApproved}
+        className="absolute top-2 left-2"
+      />
       <div className="card-body gap-1 p-3">
         <h2 className="text-sm font-semibold leading-snug transition-colors group-hover:text-secondary">{c.name}</h2>
         {seriesName !== undefined && (

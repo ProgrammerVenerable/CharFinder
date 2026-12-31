@@ -1,11 +1,14 @@
 import { Link } from "react-router";
 import type { Series } from "../utils/types.js";
+import { StatusBadge } from "./status_badge.js";
 
 
-function SeriesCard({
+export function SeriesCard({
   s,
+  showApproved = false,
 }: {
   s: Series;
+  showApproved?: boolean;
 }) {
   return (
     <Link
@@ -19,6 +22,11 @@ function SeriesCard({
           className="aspect-3/4 w-full object-cover transition-transform duration-300 group-hover:scale-105 motion-reduce:transform-none"
         />
       </figure>
+      <StatusBadge
+        status={s.status}
+        showApproved={showApproved}
+        className="absolute top-2 left-2"
+      />
       <div className="card-body p-3">
         <h2 className="text-sm font-semibold leading-snug transition-colors group-hover:text-secondary">{s.title}</h2>
       </div>

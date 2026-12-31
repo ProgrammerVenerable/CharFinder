@@ -5,6 +5,7 @@ import { Link, useNavigate, useParams } from "react-router";
 import { useApi } from "../utils/api.js";
 import { ErrorPage } from "./error.js";
 import { LoadingCards } from "../components/status.js";
+import { StatusBadge } from "../components/status_badge.js";
 
 
 // One small "label + value" block used in the details grid.
@@ -109,9 +110,12 @@ export function CharacterDetailPage() {
           </div>
 
           <div className="flex flex-wrap gap-2 info-labels ">
-            <span className="badge badge-primary capitalize">
-              {character.role}
-            </span>
+            <StatusBadge status={character.status} />
+            {character.role && (
+              <span className="badge badge-primary capitalize">
+                {character.role}
+              </span>
+            )}
             {character.race && (
               <span className="badge badge-secondary badge-outline">
                 {character.race}

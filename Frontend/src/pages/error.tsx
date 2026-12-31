@@ -35,6 +35,24 @@ export function ErrorPage({ error }: { error: unknown }) {
     if (error.status === 404) {
       return <NotFoundPage message={error.message} />;
     }
+    if (error.status === 401) {
+      // The session ended while the page was open. Reloading makes the app
+      // notice, and it then shows the login page.
+      return (
+        <ErrorCard
+          title="You've been logged out"
+          message="Your session has ended. Log in again to carry on."
+          action={
+            <button
+              className="btn btn-primary"
+              onClick={() => window.location.reload()}
+            >
+              Log in again
+            </button>
+          }
+        />
+      );
+    }
     if (error.status >= 500) {
       // Never show the backend's own text here: it could contain internals.
       return (

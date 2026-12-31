@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Submissions } from "../components/submissions.js";
 import { getErrorMessage } from "../utils/api.js";
 import { useAuth } from "../utils/auth.js";
 
@@ -27,7 +28,7 @@ export function AccountPage() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl">
+    <div className="mx-auto max-w-5xl">
       <h1 className="mb-6 text-3xl font-bold tracking-tight">Your account</h1>
       <div className="card bg-base-100">
         <div className="card-body p-6">
@@ -54,6 +55,7 @@ export function AccountPage() {
           </button>
         </div>
       </div>
+      <Submissions />
     </div>
   );
 }

@@ -5,11 +5,14 @@ export type Role =
   | "minor"
   | "love interest";
 
+export type Status = "pending" | "approved" | "rejected";
+
 export type Series = {
   id: number;
   title: string;
   coverImageUrl: string | null;
   alternativeTitles: string[];
+  status: Status;
 };
 
 // Same shape the API returns: relatedCharacterId is the *other* character.
@@ -28,12 +31,13 @@ export type Characters = {
   name: string;
   aliases?: string[];
   imageUrl: string | null;
-  role: Role;
+  role: Role | null;
   summary: string;
   firstAppearanceChapter: number;
   organisation?: string[];
   race?: string;
   relationships?: Relationship[];
+  status: Status;
 };
 
 export type DataResult<T> = {
