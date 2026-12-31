@@ -31,17 +31,42 @@ async function readErrorMessage(res: Response): Promise<string> {
   return `Request failed with status ${res.status}`;
 }
 
-export async function getJson<T>(url: string): Promise<T> {
+async function send(url: string, options?: RequestInit): Promise<Response> {
   let res: Response;
   try {
-    res = await fetch(url);
+    res = await fetch(url, options);
   } catch {
     throw new NetworkError();
   }
   if (!res.ok) {
     throw new ApiError(res.status, await readErrorMessage(res));
   }
+  return res;
+}
+
+export async function getJson<T>(url: string): Promise<T> {
+  const res = await send(url);
   return res.json();
+}
+
+export async function postJson(url: string, body: object = {}): Promise<void> {
+  await send(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+}
+
+// A short message to show inside a form.
+export function getErrorMessage(error: unknown): string {
+  if (error instanceof NetworkError) {
+    return "Can't reach the server. Check your internet connection and try again.";
+  }
+  // 4xx: the backend is explaining what to fix, so show its message.
+  if (error instanceof ApiError && error.status < 500) {
+    return error.message;
+  }
+  return "Something went wrong on our server. Please try again in a moment.";
 }
 
 type Result<T> = { url: string; data?: T; error?: unknown };

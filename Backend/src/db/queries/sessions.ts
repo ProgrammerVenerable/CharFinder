@@ -21,7 +21,12 @@ export async function createSession(userId: number) {
 
 export async function getUserFromToken(token: string) {
     const [ user ] = await db
-        .select({ id: users.id, username: users.username })
+        .select({
+            id: users.id,
+            username: users.username,
+            email: users.email,
+            createdAt: users.createdAt,
+        })
         .from(sessions)
         .innerJoin(users, eq(sessions.userId, users.id))
         .where(

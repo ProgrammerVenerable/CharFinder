@@ -42,3 +42,11 @@ export type DataResult<T> = {
   pageSize: number;
   total: number;
 };
+
+// The logged-in user, from /api/auth/me.
+export type User = {
+  id: number;
+  username: string;
+  email: string;
+  createdAt: string; // dates arrive as text in JSON
+};

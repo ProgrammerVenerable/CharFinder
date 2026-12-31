@@ -8,6 +8,10 @@ import { SeriesSpecificPage } from "./pages/series_specific.js";
 import NotFoundPage from "./pages/not_found.js";
 import { SeriesPage } from "./pages/series.js";
 import { CharactersPage } from "./pages/characters.js";
+import { LoginPage } from "./pages/login.js";
+import { SignupPage } from "./pages/signup.js";
+import { AccountPage } from "./pages/account.js";
+import { RequireLogin } from "./components/require_login.js";
 
 export default function App() {
   const [homeSearchText, setHomeSearchText] = useState("");
@@ -53,6 +57,17 @@ export default function App() {
             path="/characters/:characterId"
             element={
               <CharacterDetailPage />
+            }
+          />
+
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route
+            path="/account"
+            element={
+              <RequireLogin>
+                <AccountPage />
+              </RequireLogin>
             }
           />
 

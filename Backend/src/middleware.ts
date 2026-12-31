@@ -5,7 +5,12 @@ import { getUserFromToken } from "./db/queries/sessions.js";
 declare global {
     namespace Express {
         interface Request {
-            user?: { id: number; username: string };
+            user?: {
+                id: number;
+                username: string;
+                email: string;
+                createdAt: Date;
+            };
         }
     }
 }
