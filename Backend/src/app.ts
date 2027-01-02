@@ -12,6 +12,7 @@ import { errorHandler, handlerApiNotFound } from "./api/errors.js";
 import { handlerCreateUser, handlerGetMe, handlerLoginUser, handlerLogoutUser } from "./api/users.js";
 import cookieParser from "cookie-parser";
 import { optionalAuth, requireAuth } from "./middleware.js";
+import { handlerCover, handlerSearchSeries } from "./third party api search/mangadex_api.js";
 
 // The app without starting it, so the tests can import it.
 export const app: Express = express();
@@ -43,6 +44,8 @@ app.get("/api/characters/:id", optionalAuth, handlerGetCharacter);
 
 app.post("/api/series", requireAuth, handlerAddNewSeries);
 app.post("/api/series/:id/characters", requireAuth, handlerAddNewCharacter);
+app.get("/api/mangadex/covers/:mangaId/:fileName", handlerCover);
+app.get("/api/mangadex/series", handlerSearchSeries);
 
 app.post("/api/auth/signup", handlerCreateUser);
 app.post("/api/auth/login", handlerLoginUser);

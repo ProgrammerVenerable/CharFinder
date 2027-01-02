@@ -73,3 +73,26 @@ export const sessions = pgTable("sessions", {
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 }, (t) => [index("sessions_user_id_idx").on(t.userId)]);
 
+export const seriesProviderEnum = pgEnum(
+    "series_provider",
+    ["mangadex"]  // Enum so as to later add more providers
+);
+
+export const seriesExternalIds = pgTable(
+    "series_external_ids",
+    {
+        seriesId: integer("series_id")
+            .notNull()
+            .references(() => series.id, { onDelete: "cascade" }),
+
+        provider: seriesProviderEnum("provider").notNull(),
+
+        externalId: text("external_id").notNull(),
+    },
+    (t) => [
+        primaryKey({
+            columns: [t.provider, t.externalId],
+        }),
+        index("series_external_ids_series_id_idx").on(t.seriesId),
+    ],
+);
