@@ -67,6 +67,28 @@ function getCoverUrl(manga: Manga): string | null {
   return fileName ? `/api/mangadex/covers/${manga.id}/${fileName}.256.jpg` : null;
 }
 
+// Tries a second time if the connection fails or times out. Each try gets 6
+// seconds, including downloading the body, so a download that stalls halfway is
+// retried too. HTTP errors such as 404 are returned as normal, not retried.
+async function fetchWithRetry(url: string | URL) {
+  const attempt = async () => {
+    const response = await fetch(url, {
+      headers: HEADERS,
+      signal: AbortSignal.timeout(6_000),
+    });
+    const body = Buffer.from(await response.arrayBuffer());
+
+    return { response, body };
+  };
+
+  try {
+    return await attempt();
+  } catch (error) {
+    console.warn("MangaDex request failed, retrying once:", error);
+    return attempt();
+  }
+}
+
 export async function handlerSearchSeries(req: Request, res: Response) {
   const query = parseListQuery(req.query);
 
@@ -85,10 +107,7 @@ export async function handlerSearchSeries(req: Request, res: Response) {
   url.searchParams.set("order[relevance]", "desc");
 
   try {
-    const response = await fetch(url, {
-      headers: HEADERS,
-      signal: AbortSignal.timeout(12_000),
-    });
+    const { response, body: rawBody } = await fetchWithRetry(url);
 
     if (response.status === 429) {
       const retryAfter = response.headers.get("Retry-After");
@@ -100,14 +119,14 @@ export async function handlerSearchSeries(req: Request, res: Response) {
     }
 
     if (!response.ok) {
-      console.error(`MangaDex returned HTTP ${response.status}`, await response.text());
+      console.error(`MangaDex returned HTTP ${response.status}`, rawBody.toString());
 
       return res.status(502).json({
         error: "MangaDex search is currently unavailable.",
       });
     }
 
-    const body: MangaListResponse = await response.json();
+    const body: MangaListResponse = JSON.parse(rawBody.toString());
 
     if (body.result === "error") {
       console.error("MangaDex search failed:", body.errors);
@@ -139,20 +158,6 @@ export async function handlerSearchSeries(req: Request, res: Response) {
 const UUID = /^[0-9a-f-]{36}$/i;
 const COVER_FILE = /^[0-9a-f-]{36}\.(jpe?g|png|gif)\.256\.jpg$/i;
 
-// Tries a second time if the connection fails or times out. Each try gets 6
-// seconds. HTTP errors such as 404 are returned as normal, not retried.
-async function fetchCover(url: string) {
-  const attempt = () =>
-    fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(6_000) });
-
-  try {
-    return await attempt();
-  } catch (error) {
-    console.warn("Cover request failed, retrying once:", error);
-    return attempt();
-  }
-}
-
 export async function handlerCover(req: Request, res: Response) {
   const mangaId = String(req.params.mangaId);
   const fileName = String(req.params.fileName);
@@ -163,7 +168,7 @@ export async function handlerCover(req: Request, res: Response) {
   }
 
   try {
-    const response = await fetchCover(
+    const { response, body } = await fetchWithRetry(
       `https://uploads.mangadex.org/covers/${mangaId}/${fileName}`,
     );
 
@@ -171,7 +176,7 @@ export async function handlerCover(req: Request, res: Response) {
 
     res.setHeader("Content-Type", response.headers.get("Content-Type") ?? "image/jpeg");
     res.setHeader("Cache-Control", "public, max-age=86400");
-    return res.send(Buffer.from(await response.arrayBuffer()));
+    return res.send(body);
   } catch (error) {
     console.error("Cover request failed:", error);
     return res.status(502).end();
